@@ -10,7 +10,7 @@ import JmEntityInfo
 import Foundation
 import SwiftUI
 
-@JmEntityInfo(vers:"v1.2104")
+@JmEntityInfo(vers:"v1.2201")
 @available(iOS 14.0, *)
 //class MultipartRequestDriver: NSObject
 final class MultipartRequestDriver: Sendable
@@ -476,7 +476,13 @@ final class MultipartRequestDriver: Sendable
         var request = URLRequest(url:url)
 
         request.httpMethod     = "POST"
-        request.httpBody       = multipart.httpBody
+
+        // <<CHICKEN-TRACKS>> v1.2201 - memory pressure: 'multipart.httpBody' is a computed property that COPIES the whole upload every
+        // time it is read.  Build it ONCE and share that one buffer (request + log preview below).  Retired:
+        //      request.httpBody       = multipart.httpBody
+        let dataMultipartHttpBody:Data = multipart.httpBody
+
+        request.httpBody       = dataMultipartHttpBody
 
         let listRequestHeaders =
         [
@@ -501,9 +507,27 @@ final class MultipartRequestDriver: Sendable
 
         // Call URLSession with the 'request':
 
-        var sMultipartHttpBodyData:String = String(data:multipart.httpBody, encoding:.utf8) ?? "-N/A-"
+        // <<CHICKEN-TRACKS>> v1.2201 - memory pressure: only the first 2000 bytes are ever logged, so only they are converted (this
+        // used to copy the whole body AND turn all of it into a String - ~112MB extra for a 56MB upload).  A multi-byte UTF-8
+        // character cut at the 2000th byte is handled by backing off up to 3 bytes; binary payloads still log as "-N/A-".  Retired:
+        //      var sMultipartHttpBodyData:String = String(data:multipart.httpBody, encoding:.utf8) ?? "-N/A-"
+        //
+        //      if (sMultipartHttpBodyData.count < 1)
+        //      {
+        //          sMultipartHttpBodyData = "-empty-"
+        //      }
+        //      else
+        //      {
+        //          if (sMultipartHttpBodyData.count > 2000)
+        //          {
+        //              sMultipartHttpBodyData = sMultipartHttpBodyData.subString(startIndex: 0, length: 2000)
+        //          }
+        //      }
 
-        if (sMultipartHttpBodyData.count < 1)
+        var sMultipartHttpBodyData:String = "-N/A-"
+        let cPreviewBytes:Int             = min(dataMultipartHttpBody.count, 2000)
+
+        if (cPreviewBytes < 1)
         {
 
             sMultipartHttpBodyData = "-empty-"
@@ -512,10 +536,17 @@ final class MultipartRequestDriver: Sendable
         else
         {
 
-            if (sMultipartHttpBodyData.count > 2000)
+            for cBytesBackedOff in 0...3
             {
 
-                sMultipartHttpBodyData = sMultipartHttpBodyData.subString(startIndex: 0, length: 2000)
+                if let sPreview:String = String(data:dataMultipartHttpBody.prefix(max((cPreviewBytes - cBytesBackedOff), 0)), encoding:.utf8)
+                {
+
+                    sMultipartHttpBodyData = sPreview
+
+                    break
+
+                }
 
             }
 

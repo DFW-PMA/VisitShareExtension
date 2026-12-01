@@ -9,7 +9,7 @@
 import JmEntityInfo
 import Foundation
 
-@JmEntityInfo(vers:"v1.0402")
+@JmEntityInfo(vers:"v1.0501")
 class SpreadsheetXMLParser:NSObject 
 {
 
@@ -184,6 +184,12 @@ class SpreadsheetXMLParser:NSObject
 
     // MARK: - Private Helper Methods
 
+    // <<CHICKEN-TRACKS>> v1.0501 (2026-12-01) - memory pressure: this used to turn the WHOLE file into a String and back (~110MB+ of
+    // extra copies for a ~56MB BigTest report) to change a few bytes in the first line.  It now looks only at the file's head, as
+    // bytes: nothing to fix -> the original Data is returned untouched (no copy); something to fix -> only the XML declaration is
+    // converted, and ONE patched copy is built.  Behaviour/log messages are otherwise as before.  The retired String version is
+    // commented out below this function.
+
     private func preprocessXMLData(_ data:Data)->Data
     {
 
@@ -193,117 +199,233 @@ class SpreadsheetXMLParser:NSObject
 
         appLogMsg("\(sCurrMethodDisp) Pre-processing XML data...")
 
-        // Convert to string for manipulation...
+        // A UTF-8 BOM (Byte Order Mark), if present, is skipped (and removed below)...
 
-        guard var xmlString = String(data:data, encoding:.utf8)
-        else 
-        {
-            appLogMsg("\(sCurrMethodDisp) WARNING: Could not convert data to UTF-8 string, returning original data...")
+        let dataByteOrderMark:Data  = Data([0xEF, 0xBB, 0xBF])
+        let bHasByteOrderMark:Bool  = data.starts(with:dataByteOrderMark)
+        let iBodyStart:Data.Index   = data.startIndex + (bHasByteOrderMark ? dataByteOrderMark.count : 0)
 
-            return data
-        }
-
-        var madeChanges:Bool = false
+        var madeChanges:Bool            = false
+        var iDeclarationEnd:Data.Index  = iBodyStart
+        var sFixedDeclaration:String?   = nil
 
         // Fix 1: Malformed XML declaration - missing space between attributes...
         // Example: <?xml version="1.0"encoding="UTF-8"?>
         // Should be: <?xml version="1.0" encoding="UTF-8"?>
         // Simple approach: Replace "encoding= with " encoding= (add space)
 
-        if (xmlString.hasPrefix("<?xml"))
+        let dataHead:Data = data[iBodyStart..<data.endIndex].prefix(1024)    // a slice - shares 'data' indices, no copy
+
+        if (dataHead.starts(with:Data("<?xml".utf8)))
         {
             // Find the XML declaration...
 
-            if let declarationEnd = xmlString.range(of:"?>")
+            if let rangeDeclarationEnd = dataHead.range(of:Data("?>".utf8))
             {
-                let declarationRange = xmlString.startIndex..<declarationEnd.upperBound
-                let declaration      = String(xmlString[declarationRange])
-
-                // Check if encoding attribute is missing space...
-
-                if (declaration.contains("\"encoding=") || 
-                    declaration.contains("'encoding="))
+                if let declaration:String = String(data:data[iBodyStart..<rangeDeclarationEnd.upperBound], encoding:.utf8)
                 {
-                    appLogMsg("\(sCurrMethodDisp) Found malformed XML declaration (missing space before encoding)...")
+                    // Check if encoding attribute is missing space...
 
-                    // Simple fix: Replace "encoding= with " encoding= (add space before encoding)...
+                    if (declaration.contains("\"encoding=") ||
+                        declaration.contains("'encoding="))
+                    {
+                        appLogMsg("\(sCurrMethodDisp) Found malformed XML declaration (missing space before encoding)...")
 
-                    var fixedDeclaration = declaration
-                        .replacingOccurrences(of:"\"encoding=", with:"\" encoding=")
-                        .replacingOccurrences(of:"'encoding=",  with:"' encoding=")
+                        // Simple fix: Replace "encoding= with " encoding= (add space before encoding)...
 
-                    // Also handle version="X.X"standalone= case...
+                        var fixedDeclaration:String = declaration
+                            .replacingOccurrences(of:"\"encoding=", with:"\" encoding=")
+                            .replacingOccurrences(of:"'encoding=",  with:"' encoding=")
 
-                    fixedDeclaration = fixedDeclaration
-                        .replacingOccurrences(of:"\"standalone=", with:"\" standalone=")
-                        .replacingOccurrences(of:"'standalone=",  with:"' standalone=")
+                        // Also handle version="X.X"standalone= case...
 
-                    // Replace the declaration in the XML string...
+                        fixedDeclaration = fixedDeclaration
+                            .replacingOccurrences(of:"\"standalone=", with:"\" standalone=")
+                            .replacingOccurrences(of:"'standalone=",  with:"' standalone=")
 
-                    xmlString.replaceSubrange(declarationRange, with:fixedDeclaration)
+                        sFixedDeclaration = fixedDeclaration
+                        iDeclarationEnd   = rangeDeclarationEnd.upperBound
+                        madeChanges       = true
 
-                    madeChanges = true
+                        appLogMsg("\(sCurrMethodDisp) Fixed malformed XML declaration...")
 
-                    appLogMsg("\(sCurrMethodDisp) Fixed malformed XML declaration...")
+                        // Verify the fix worked...
+
+                        if (!fixedDeclaration.contains(" encoding=") &&
+                             fixedDeclaration.contains("encoding="))
+                        {
+                            appLogMsg("\(sCurrMethodDisp) WARNING: XML declaration STILL missing space before encoding attribute after fix attempt...")
+                        }
+                        else if (fixedDeclaration.contains(" encoding="))
+                        {
+                            appLogMsg("\(sCurrMethodDisp) Verified: XML declaration now properly formatted...")
+                        }
+                    }
+                }
+                else
+                {
+                    appLogMsg("\(sCurrMethodDisp) WARNING: Could not convert the XML declaration to a UTF-8 string, leaving it as-is...")
                 }
             }
         }
 
         // Fix 2: Remove any BOM (Byte Order Mark) that might cause issues...
 
-        if (xmlString.hasPrefix("\u{FEFF}"))
+        if (bHasByteOrderMark)
         {
-            appLogMsg("\(sCurrMethodDisp) Removing BOM from XML string...")
-
-            xmlString.removeFirst()
+            appLogMsg("\(sCurrMethodDisp) Removing BOM from XML data...")
 
             madeChanges = true
         }
 
-        // Fix 3: Validate the XML declaration was properly fixed...
-
-        if (xmlString.hasPrefix("<?xml") && madeChanges)
-        {
-            // Verify the fix worked...
-
-            if let declarationEnd = xmlString.range(of:"?>")
-            {
-                let declaration = String(xmlString[..<declarationEnd.upperBound])
-
-                if (!declaration.contains(" encoding=") && 
-                     declaration.contains("encoding="))
-                {
-                    appLogMsg("\(sCurrMethodDisp) WARNING: XML declaration STILL missing space before encoding attribute after fix attempt...")
-                }
-                else if (declaration.contains(" encoding="))
-                {
-                    appLogMsg("\(sCurrMethodDisp) Verified: XML declaration now properly formatted...")
-                }
-            }
-        }
-
-        if (madeChanges)
-        {
-            appLogMsg("\(sCurrMethodDisp) XML pre-processing completed with modifications...")
-        }
-        else
+        if (madeChanges == false)
         {
             appLogMsg("\(sCurrMethodDisp) XML pre-processing completed - no changes needed...")
-        }
-
-        // Convert back to Data...
-
-        guard let processedData = xmlString.data(using:.utf8)
-        else 
-        {
-            appLogMsg("\(sCurrMethodDisp) WARNING: Could not convert processed string back to data, returning original...")
 
             return data
         }
 
+        // Build the ONE patched copy: (fixed declaration, when there is one) + everything after it...
+
+        var processedData:Data = Data()
+
+        processedData.reserveCapacity(data.count + 16)
+
+        if let sFixedDeclaration = sFixedDeclaration
+        {
+            processedData.append(contentsOf:sFixedDeclaration.utf8)
+        }
+
+        processedData.append(data[iDeclarationEnd..<data.endIndex])
+
+        appLogMsg("\(sCurrMethodDisp) XML pre-processing completed with modifications...")
+
         return processedData
 
     }   // End of private func preprocessXMLData(_ data:Data)->Data.
+
+    // <<CHICKEN-TRACKS>> v1.0501 - retired String round-trip version, kept per the no-deletion policy:
+    //
+    //private func preprocessXMLData(_ data:Data)->Data
+    //{
+    //
+    //    //  let sCurrMethod:String     = #function
+    //    //  let sCurrMethodDisp:String = "\(ClassInfo.sClsDisp)'\(sCurrMethod)':"
+    //    let sCurrMethodDisp:String = #JmCurrentMethodInfo
+    //
+    //    appLogMsg("\(sCurrMethodDisp) Pre-processing XML data...")
+    //
+    //    // Convert to string for manipulation...
+    //
+    //    guard var xmlString = String(data:data, encoding:.utf8)
+    //    else 
+    //    {
+    //        appLogMsg("\(sCurrMethodDisp) WARNING: Could not convert data to UTF-8 string, returning original data...")
+    //
+    //        return data
+    //    }
+    //
+    //    var madeChanges:Bool = false
+    //
+    //    // Fix 1: Malformed XML declaration - missing space between attributes...
+    //    // Example: <?xml version="1.0"encoding="UTF-8"?>
+    //    // Should be: <?xml version="1.0" encoding="UTF-8"?>
+    //    // Simple approach: Replace "encoding= with " encoding= (add space)
+    //
+    //    if (xmlString.hasPrefix("<?xml"))
+    //    {
+    //        // Find the XML declaration...
+    //
+    //        if let declarationEnd = xmlString.range(of:"?>")
+    //        {
+    //            let declarationRange = xmlString.startIndex..<declarationEnd.upperBound
+    //            let declaration      = String(xmlString[declarationRange])
+    //
+    //            // Check if encoding attribute is missing space...
+    //
+    //            if (declaration.contains("\"encoding=") || 
+    //                declaration.contains("'encoding="))
+    //            {
+    //                appLogMsg("\(sCurrMethodDisp) Found malformed XML declaration (missing space before encoding)...")
+    //
+    //                // Simple fix: Replace "encoding= with " encoding= (add space before encoding)...
+    //
+    //                var fixedDeclaration = declaration
+    //                    .replacingOccurrences(of:"\"encoding=", with:"\" encoding=")
+    //                    .replacingOccurrences(of:"'encoding=",  with:"' encoding=")
+    //
+    //                // Also handle version="X.X"standalone= case...
+    //
+    //                fixedDeclaration = fixedDeclaration
+    //                    .replacingOccurrences(of:"\"standalone=", with:"\" standalone=")
+    //                    .replacingOccurrences(of:"'standalone=",  with:"' standalone=")
+    //
+    //                // Replace the declaration in the XML string...
+    //
+    //                xmlString.replaceSubrange(declarationRange, with:fixedDeclaration)
+    //
+    //                madeChanges = true
+    //
+    //                appLogMsg("\(sCurrMethodDisp) Fixed malformed XML declaration...")
+    //            }
+    //        }
+    //    }
+    //
+    //    // Fix 2: Remove any BOM (Byte Order Mark) that might cause issues...
+    //
+    //    if (xmlString.hasPrefix("\u{FEFF}"))
+    //    {
+    //        appLogMsg("\(sCurrMethodDisp) Removing BOM from XML string...")
+    //
+    //        xmlString.removeFirst()
+    //
+    //        madeChanges = true
+    //    }
+    //
+    //    // Fix 3: Validate the XML declaration was properly fixed...
+    //
+    //    if (xmlString.hasPrefix("<?xml") && madeChanges)
+    //    {
+    //        // Verify the fix worked...
+    //
+    //        if let declarationEnd = xmlString.range(of:"?>")
+    //        {
+    //            let declaration = String(xmlString[..<declarationEnd.upperBound])
+    //
+    //            if (!declaration.contains(" encoding=") && 
+    //                 declaration.contains("encoding="))
+    //            {
+    //                appLogMsg("\(sCurrMethodDisp) WARNING: XML declaration STILL missing space before encoding attribute after fix attempt...")
+    //            }
+    //            else if (declaration.contains(" encoding="))
+    //            {
+    //                appLogMsg("\(sCurrMethodDisp) Verified: XML declaration now properly formatted...")
+    //            }
+    //        }
+    //    }
+    //
+    //    if (madeChanges)
+    //    {
+    //        appLogMsg("\(sCurrMethodDisp) XML pre-processing completed with modifications...")
+    //    }
+    //    else
+    //    {
+    //        appLogMsg("\(sCurrMethodDisp) XML pre-processing completed - no changes needed...")
+    //    }
+    //
+    //    // Convert back to Data...
+    //
+    //    guard let processedData = xmlString.data(using:.utf8)
+    //    else 
+    //    {
+    //        appLogMsg("\(sCurrMethodDisp) WARNING: Could not convert processed string back to data, returning original...")
+    //
+    //        return data
+    //    }
+    //
+    //    return processedData
+    //
+    //}   // End of private func preprocessXMLData(_ data:Data)->Data.
 
     /// NSError code used when a SpreadsheetML file is cut off (callers treat it as a real error, not "not a spreadsheet").
     static let iTruncatedFileErrorCode:Int = 1004
