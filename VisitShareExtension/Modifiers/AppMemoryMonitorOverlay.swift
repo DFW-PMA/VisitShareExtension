@@ -88,9 +88,10 @@ import Combine
 //
 //  ---------------------------------------------------------------------------------------------------------
 
+// <<CHICKEN-TRACKS>> (12/03/2026) DRC: General source clean-up...
 // <<CHICKEN-TRACKS>> (11/11/2026) The device list ('AppMemoryMonitorOverlayDevices') MOVED to AppGlobalInfo.swift as 'AppGlobalInfoKnownDevices' (now available to every App).
 
-@JmEntityInfo(vers:"v1.0601")
+@JmEntityInfo(vers:"v1.0701")
 struct AppMemoryMonitorOverlay:View
 {
 
@@ -102,11 +103,10 @@ struct AppMemoryMonitorOverlay:View
 
     @State private var dAppMemoryCurrentUsageInMB:Double = 0.0
     @State private var dAppMemoryCurrentFreeInMB:Double  = 0.0
-                   let timerAppMemoryCurrentUsage        = Timer.publish(every:20.0, on:.main, in:.common).autoconnect()
+                   let timerAppMemoryCurrentUsage        = Timer.publish(every:5.0, on:.main, in:.common).autoconnect()
 
     var body:some View
     {
-
         Text(String(format:"Mem:#(%.1f:%.1f)MB", dAppMemoryCurrentUsageInMB, dAppMemoryCurrentFreeInMB))
             .font(.system(size:11, weight:.medium, design:.monospaced))
             .padding(.horizontal, 8)
@@ -131,13 +131,15 @@ struct AppMemoryMonitorOverlay:View
                 let previousAppMemoryUsageInMB = dAppMemoryCurrentUsageInMB
                 dAppMemoryCurrentUsageInMB     = JmAppMemoryUsageInfo.getAppMemoryCurrentUsageInMB()
                 dAppMemoryCurrentFreeInMB      = JmAppMemoryUsageInfo.getAppMemoryCurrentFreeInMB()
-                if ((dAppMemoryCurrentUsageInMB - previousAppMemoryUsageInMB) > 50.0)
-                {
-                    appLogMsg("POTENTIAL MEMORY PRESSURE!!!")
+
+                if (dAppMemoryCurrentUsageInMB - previousAppMemoryUsageInMB > 50.0) {
+                    appLogMsg("(MEMORY PRESSURE) Large increase: up to \(dAppMemoryCurrentUsageInMB) from \(previousAppMemoryUsageInMB)")
+                }
+                
+                if (dAppMemoryCurrentUsageInMB - previousAppMemoryUsageInMB < -50.0) {
+                    appLogMsg("(MEMORY PRESSURE) Large decrease: down to \(dAppMemoryCurrentUsageInMB) from \(previousAppMemoryUsageInMB)")
                 }
             }
-
-
     }
 
 }   // End of struct AppMemoryMonitorOverlay:View.
@@ -176,15 +178,15 @@ struct AppMemoryMonitorOverlay:View
 //      what was tapped last, and the pan gesture fires reliably every time.
 // ─────────────────────────────────────────────────────────────────────────────
 
-@JmEntityInfo(vers:"v1.0204")
+@JmEntityInfo(vers:"v1.0301")
 @available(iOS 13.0, *)
-private final class AppOverlayPassthroughWindow: UIWindow
+private final class AppOverlayPassthroughWindow:UIWindow
 {
 
     // Fix 2: Never take key window status from the main app window.
     // Without this, drag stops working after the user taps elsewhere in the app.
 
-    override var canBecomeKey: Bool
+    override var canBecomeKey:Bool
     {
         return false
     }
@@ -247,7 +249,7 @@ private final class AppOverlayPassthroughWindow: UIWindow
 // (JmAppDelegateVisitor.swift:5584) already runs inside DispatchQueue.main.async, which Swift 6
 // infers as @MainActor, so this required zero changes at the call site.
 
-@JmEntityInfo(vers:"v1.0501")
+@JmEntityInfo(vers:"v1.0601")
 @MainActor
 final class AppMemoryMonitorOverlayManager: NSObject
 {
