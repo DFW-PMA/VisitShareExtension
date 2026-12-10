@@ -2,7 +2,8 @@
 //  AppGlobalInfo.swift
 //  <<< App 'dependent' >>>
 //
-//  AppGlobalInfo.swift - v1.8301...
+//  AppGlobalInfo.swift - v1.8401...
+//  Updated by        Daryl Cox on 12/10/2026. (Added a 2nd iPad device for DFW-PMA for Amazon (her new iPad))
 //  Updated by        Daryl Cox on 11/19/2026. (Added an iPad device for DFW-PMA for Amazon)
 //  Updated by        Daryl Cox on 11/13/2026. (Added an iPhone Duo <Simulator> device for DFW-PMA)
 //  Updated by        Daryl Cox on 11/12/2026. (Added 'isThisAKnownDevice(sCurrentMethodDisp:String)' method to the struct AppGlobalInfoKnownDevices).
@@ -82,22 +83,23 @@ struct AppGlobalInfoKnownDevices
     [
         // Search a log for the string => sGlobalDeviceIdForVendor
 
-        "8BAF9881-AD0A-5F0B-BBA1-051FC3F8BC53" : "DRCMBP6",
-        "F7A5D468-32E6-4088-8109-FCEF82340F08" : "iPad Pro 11-inch M4",
-        "9D37A158-829B-4E6A-A1FA-B842F7E3CE51" : "iPhone 14 Pro Max",
+        "8BAF9881-AD0A-5F0B-BBA1-051FC3F8BC53" : "Daryl's DRCMBP6 (xxxPack)",
+        "F7A5D468-32E6-4088-8109-FCEF82340F08" : "Daryl's iPad Pro 11-inch M4 (xxxPack)",
+    //  "9D37A158-829B-4E6A-A1FA-B842F7E3CE51" : "Daryl's iPhone 14 Pro Max (xxxPack)",
 
         // <<CHICKEN-TRACKS>> (11/10/2026) On iOS 'identifierForVendor' is per VENDOR (bundle-ID prefix), not per device - the same iPad reports a
         //                    DIFFERENT id to the DFW-PMA suite (VMA, VV...) than to the JustMacApps apps. Add one line per vendor per iOS device.
         //                    (macOS uses the hardware UUID, identical for every app, so a Mac needs only one line.)
 
-        "E5B704EA-A552-4BEF-81FA-A8F21739E4AE" : "iPad Pro 11-inch M4 (DFW-PMA vendor - VMA)",
-        "BE875C41-DDF1-4246-ACA5-A5B93BEC2334" : "iPhone 14 Pro Max (DFW-PMA vendor - VMA)",
-        "EC5EB8D3-21CC-4A27-89F8-5DEEA4CCBC6A" : "iPhone Duo <Simulator> <DFW-PMA vendor - VMA)",
+        "E5B704EA-A552-4BEF-81FA-A8F21739E4AE" : "Daryl's iPad Pro 11-inch M4 (DFW-PMA vendor - VMA)",
+        "BE875C41-DDF1-4246-ACA5-A5B93BEC2334" : "Daryl's iPhone 14 Pro Max (DFW-PMA vendor - VMA)",
+        "EC5EB8D3-21CC-4A27-89F8-5DEEA4CCBC6A" : "Daryl's iPhone Duo <Simulator> <DFW-PMA vendor - VMA)",
         
-        "268BED6C-17AC-415D-B973-789F814E08BB" : "iPad Pro M4 26.2 (Tony's iMac)",
-        "8B8A323D-D83D-43FB-9F30-1867E67D4F1F" : "Tony's iPhone",
+        "268BED6C-17AC-415D-B973-789F814E08BB" : "Tony's iPad Pro M4 26.2 (Tony's iMac) (DFW-PMA vendor - VV)",
+        "8B8A323D-D83D-43FB-9F30-1867E67D4F1F" : "Tony's iPhone (DFW-PMA vendor - VV)",
 
-        "43A6FD87-E053-4C8F-955D-1F95FCDF0F93" : "Amazon's (slow) iPad",
+        "43A6FD87-E053-4C8F-955D-1F95FCDF0F93" : "Amazon's (slow) iPad (DFW-PMA vendor - VV)",
+        "02492526-8E29-4BC3-905C-85C53F95EAA3" : "Amazon's (new)  iPad (DFW-PMA vendor - VV)",
     ]
 
     // Returns the known device's name if THIS device is on the list, otherwise nil...
