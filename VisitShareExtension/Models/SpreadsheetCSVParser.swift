@@ -12,7 +12,7 @@ import SwiftUI
 
 // MARK: - SpreadsheetCSVParser
 
-@JmEntityInfo(vers:"v1.0301")
+@JmEntityInfo(vers:"v1.0401")
 class SpreadsheetCSVParser
 {
     
@@ -391,7 +391,10 @@ class SpreadsheetCSVParser
                 charIndex += (delimiterLength - 1)      // -1 because we increment at end of loop...
             }
             // Handle newline (end of row)
-            else if ((char == "\n" || char == "\r") && insideQuotes == false)
+            // <<CHICKEN-TRACKS>> v1.0401 - A Windows line ending "\r\n" is ONE Swift Character (a grapheme cluster) and equals neither "\n" nor "\r", so a CRLF file
+            // (e.g. a CSV that went through Mac Mail, which saves attachments with CRLF) parsed as ONE row with the newline inside a cell.  "\r\n" is now an end-of-row too.
+            // LF-only files (what the iPad showed correctly) take exactly the same path as before.
+            else if ((char == "\n" || char == "\r" || char == "\r\n") && insideQuotes == false)
             {
                 // End of row...
 
