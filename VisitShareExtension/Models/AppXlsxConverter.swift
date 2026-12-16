@@ -48,7 +48,7 @@ enum AppXlsxError:LocalizedError
 
 }   // End of enum AppXlsxError:LocalizedError.
 
-@JmEntityInfo(vers:"v1.0202")
+@JmEntityInfo(vers:"v1.0401")
 struct AppXlsxConverter
 {
 
@@ -236,6 +236,13 @@ struct AppXlsxConverter
             }
 
             let sharedStrings:SharedStrings?                     = try xlsxFile.parseSharedStrings()
+
+            // <<CHICKEN-TRACKS>> (2026-11-02) The workbook's styles, so the grid can draw the file the way Excel shows it
+            //                    (fills, borders, fonts, alignment, number formats). A file with no/unreadable styles still opens.
+            // <<CHICKEN-TRACKS>> (2026-11-02, revised) read by AppXlsxStyleReader, NOT CoreXLSX's parseStyles(): that throws on any workbook with a
+            //                    non-empty <dxfs> (conditional-formatting styles) - exactly what the BigTest report has - and silently gave zero styles.
+            let zipPackage:AppXlsxZip?                           = AppXlsxStyleReader.open(url:url)
+            let xlsxStyles:AppXlsxStyleReader.Result?            = zipPackage.map { AppXlsxStyleReader.readStyles(zip:$0) }
             let listSheets:[(name:String?, path:String)]         = try xlsxFile.parseWorksheetPathsAndNames(workbook:xlsxWorkbook)
 
             var workbook:SpreadsheetXMLWorkbook = SpreadsheetXMLWorkbook()
@@ -251,6 +258,19 @@ struct AppXlsxConverter
 
                 var iMaxRow:Int = -1
                 var iMaxCol:Int = -1
+
+                // Column widths (the file stores them in "characters"; ~7 points per character, the inverse of what the writer does)...
+
+                for xlsxCol in (xlsxWorksheet.columns?.items ?? [])
+                {
+                    if (xlsxCol.min >= 1 && xlsxCol.max >= xlsxCol.min)
+                    {
+                        for iCol in xlsxCol.min...min(xlsxCol.max, xlsxCol.min + 1023)
+                        {
+                            worksheet.columnWidths[iCol - 1] = (xlsxCol.width * 7.0)
+                        }
+                    }
+                }
 
                 for xlsxRow in xlsxWorksheet.data?.rows ?? []
                 {
@@ -295,9 +315,30 @@ struct AppXlsxConverter
                             cell.type = ((xlsxCell.type == nil && Double(cell.value) != nil) ? .number : .string)
                         }
 
-                        // Skip fully-empty cells (style-only placeholders)...
+                        // Style (fill/borders/font/alignment/number format) - "x<index>" keys the workbook's style table...
 
-                        if (cell.value.isEmpty && cell.formula == nil)
+                        var bHasVisual:Bool = false
+
+                        if let iStyle = xlsxCell.styleIndex, let xlsxStyles = xlsxStyles, iStyle >= 0, iStyle < xlsxStyles.listStyles.count
+                        {
+                            let sStyleID:String = "x\(iStyle)"
+
+                            if (workbook.styles[sStyleID] == nil)
+                            {
+                                workbook.styles[sStyleID] = xlsxStyles.listStyles[iStyle]
+                            }
+
+                            cell.styleID = sStyleID
+
+                            if let style = workbook.styles[sStyleID]
+                            {
+                                bHasVisual = (style.fillColor != nil || !style.borders.isEmpty)
+                            }
+                        }
+
+                        // Skip fully-empty cells with nothing to draw (a blank cell that carries a fill or a border is kept)...
+
+                        if (cell.value.isEmpty && cell.formula == nil && !bHasVisual)
                         {
                             continue
                         }
@@ -309,10 +350,9 @@ struct AppXlsxConverter
 
                     iMaxRow = max(iMaxRow, row.rowIndex)
 
-                    if (!row.cells.isEmpty)
-                    {
-                        worksheet.rows.append(row)
-                    }
+                    // <<CHICKEN-TRACKS>> (2026-11-02) Rows are kept even when empty - a thin shaded separator row has a height
+                    //                    but no value, and the grid numbers rows by position.
+                    worksheet.rows.append(row)
                 }
 
                 // Apply merged ranges ("A1:C2") to the origin cell's mergeAcross/mergeDown...
@@ -340,6 +380,13 @@ struct AppXlsxConverter
                 worksheet.rowCount    = (iMaxRow + 1)
                 worksheet.columnCount = (iMaxCol + 1)
 
+                // Conditional formatting ('expression' rules -> the same model the XML (.xls) parser fills)...
+
+                if let zipPackage = zipPackage, let xlsxStyles = xlsxStyles
+                {
+                    worksheet.conditionalFormats = AppXlsxStyleReader.readConditionalFormats(zip:zipPackage, sheetPath:sheetInfo.path, dxfs:xlsxStyles.listDxfs)
+                }
+
                 appLogMsg("\(sCurrMethodDisp) Read worksheet [\(worksheet.name)] - #(\(worksheet.rowCount)) row(s), #(\(worksheet.columnCount)) column(s), #(\(worksheet.totalCellCount)) cell(s)...")
 
                 workbook.worksheets.append(worksheet)
@@ -360,6 +407,140 @@ struct AppXlsxConverter
 
     }   // End of static func readXlsx(url:).
 
+    // MARK: - Styles (xlsx -> the app's SpreadsheetXMLStyle)
+
+    /// Excel's legacy indexed palette - the entries Excel actually writes into fills/fonts today (0-31).
+    private static let listIndexedColors:[String] = [
+        "000000", "FFFFFF", "FF0000", "00FF00", "0000FF", "FFFF00", "FF00FF", "00FFFF",
+        "000000", "FFFFFF", "FF0000", "00FF00", "0000FF", "FFFF00", "FF00FF", "00FFFF",
+        "800000", "008000", "000080", "808000", "800080", "008080", "C0C0C0", "808080",
+        "9999FF", "993366", "FFFFCC", "CCFFFF", "660066", "FF8080", "0066CC", "CCCCFF"]
+
+    /// A CoreXLSX color -> "#RRGGBB" (nil for automatic/system/unknown colors).
+    private static func hexColor(_ color:CoreXLSX.Color?)->String?
+    {
+
+        guard let color = color
+        else
+        {
+            return nil
+        }
+
+        if let sRgb = color.rgb, sRgb.count == 8
+        {
+            return "#" + String(sRgb.suffix(6)).uppercased()            // "FFAABBCC" -> "#AABBCC" (drop alpha)
+        }
+
+        if let sRgb = color.rgb, sRgb.count == 6
+        {
+            return "#" + sRgb.uppercased()
+        }
+
+        if let iIndexed = color.indexed, iIndexed >= 0, iIndexed < listIndexedColors.count
+        {
+            return "#" + listIndexedColors[iIndexed]
+        }
+
+        return nil
+
+    }   // End of private static func hexColor(_:).
+
+    /// Maps cell format #iIndex of the workbook's cellXfs to a SpreadsheetXMLStyle.
+    static func styleFor(index iIndex:Int, in styles:Styles)->SpreadsheetXMLStyle
+    {
+
+        var style:SpreadsheetXMLStyle = SpreadsheetXMLStyle()
+
+        guard let formats = styles.cellFormats?.items, iIndex >= 0, iIndex < formats.count
+        else
+        {
+            return style
+        }
+
+        let format:CoreXLSX.Format = formats[iIndex]
+
+        // Font...
+
+        if let fonts = styles.fonts?.items, format.fontId >= 0, format.fontId < fonts.count
+        {
+            let font:CoreXLSX.Font = fonts[format.fontId]
+
+            style.fontName  = font.name?.value
+            style.fontSize  = font.size?.value
+            style.fontColor = hexColor(font.color)
+            style.bold      = (font.bold   != nil && font.bold?.value   != false)       // <b/> alone means bold...
+            style.italic    = (font.italic != nil && font.italic?.value != false)
+        }
+
+        // Fill (solid only)...
+
+        if let iFill = format.fillId, let fills = styles.fills?.items, iFill >= 0, iFill < fills.count
+        {
+            let pattern:CoreXLSX.PatternFill = fills[iFill].patternFill
+
+            if (pattern.patternType == "solid")
+            {
+                style.fillColor = hexColor(pattern.foregroundColor)
+            }
+        }
+
+        // Borders (left/right/top/bottom; thin/medium/thick -> the SpreadsheetML weights 1/2/3)...
+
+        if let iBorder = format.borderId, let borders = styles.borders?.items, iBorder >= 0, iBorder < borders.count
+        {
+            let border:CoreXLSX.Border = borders[iBorder]
+
+            func weight(_ sStyle:String?)->Int?
+            {
+                switch sStyle
+                {
+                case nil, "none":
+                    return nil
+                case "medium":
+                    return 2
+                case "thick", "double":
+                    return 3
+                default:
+                    return 1
+                }
+            }
+
+            if let i = weight(border.left?.style)   { style.borders["Left"]   = i }
+            if let i = weight(border.right?.style)  { style.borders["Right"]  = i }
+            if let i = weight(border.top?.style)    { style.borders["Top"]    = i }
+            if let i = weight(border.bottom?.style) { style.borders["Bottom"] = i }
+        }
+
+        // Alignment...
+
+        if let sH = format.alignment?.horizontal { style.horizontal = sH.prefix(1).uppercased() + sH.dropFirst() }
+        if let sV = format.alignment?.vertical   { style.vertical   = sV.prefix(1).uppercased() + sV.dropFirst() }
+        style.wrapText = (format.alignment?.wrapText == true)
+
+        // Number format: a custom one by id, else the few built-ins that change how a number looks...
+
+        if let custom = styles.numberFormats?.items.first(where: { $0.id == format.numberFormatId })
+        {
+            style.numberFormat = custom.formatCode
+        }
+        else
+        {
+            switch format.numberFormatId
+            {
+            case 1:  style.numberFormat = "0"
+            case 2:  style.numberFormat = "0.00"
+            case 3:  style.numberFormat = "#,##0"
+            case 4:  style.numberFormat = "#,##0.00"
+            case 9:  style.numberFormat = "0%"
+            case 10: style.numberFormat = "0.00%"
+            default: break
+            }
+        }
+
+        return style
+
+    }   // End of static func styleFor(index:in:).
+
     // MARK: - Helpers
 
     /// Excel sheet names: max 31 chars, none of  : \ / ? * [ ]  and unique within the workbook.
@@ -377,6 +558,17 @@ struct AppXlsxConverter
         //                    space) is legal, formulas reference it verbatim, and trimming it made Excel treat those
         //                    references as links to an EXTERNAL workbook (the "contains links to external sources" prompt).
     //  sClean = sClean.trimmingCharacters(in:.whitespaces)
+
+        if (sClean.trimmingCharacters(in:.whitespaces).isEmpty)
+        {
+            sClean = "Sheet\(index + 1)"
+        }
+
+        // <<CHICKEN-TRACKS>> (2026-12-16) Excel rejects a sheet name that begins or ends with an apostrophe (it "repairs" the file).  Cutting
+        //                    "TherapistFile last 'closed-out' Report" at 31 characters left one at the end - so trim AFTER the cut.
+        let setApostrophe:CharacterSet = CharacterSet(charactersIn:"'")
+
+        sClean = String(sClean.trimmingCharacters(in:setApostrophe).prefix(31)).trimmingCharacters(in:setApostrophe)
 
         if (sClean.trimmingCharacters(in:.whitespaces).isEmpty)
         {

@@ -10,7 +10,7 @@ import JmEntityInfo
 import Foundation
 import SwiftUI
 
-@JmEntityInfo(vers:"v1.0601")
+@JmEntityInfo(vers:"v1.0801")
 struct SpreadsheetTableView:View
 {
     
@@ -32,6 +32,14 @@ struct SpreadsheetTableView:View
     // The 'worksheet'...
 
                    let worksheet:SpreadsheetXMLWorksheet
+
+    // <<CHICKEN-TRACKS>> (2026-11-02) The workbook's style table (StyleID -> fill/borders/font/alignment/number format) so the grid
+    //                    can be drawn the way Excel shows the file. Default empty: callers/previews with no styles look as before.
+                   var styles:[String:SpreadsheetXMLStyle]       = [String:SpreadsheetXMLStyle]()
+
+    // <<CHICKEN-TRACKS>> (2026-11-02) Cells a conditional-formatting rule lights up right now (Excel's red "has text" highlight), keyed by
+    //                    AppConditionalFormatCache.key(row:col:) (0-based). Computed by the caller; default none.
+                   var conditionalLooks:[UInt64:AppConditionalLook] = [UInt64:AppConditionalLook]()
     
     // User preference for column resizing...
 
@@ -41,7 +49,8 @@ struct SpreadsheetTableView:View
     // Selection and display state
     @State private var selectedCell:UUID?                        = nil
     @State private var selectedCellForDetail:SpreadsheetXMLCell? = nil
-    @State private var showingCellDetail:Bool                    = false
+    // <<CHICKEN-TRACKS>> (2026-12-16) retired: the detail sheet is now .sheet(item:selectedCellForDetail) - the Bool form could open empty on first tap.
+//    @State private var showingCellDetail:Bool                    = false
     @State private var headerHeight:CGFloat                      = 44
     @State private var rowHeight:CGFloat                         = 36
     
@@ -119,13 +128,13 @@ struct SpreadsheetTableView:View
 
                                 if let cell = row.cells.first(where: { $0.columnIndex == colIndex })
                                 {
-                                    dataCell(cell:cell, 
+                                    dataCell(cell:cell, row:row, 
                                              height:row.height ?? rowHeight,
                                              isRowSelected:isRowSelected)
                                 } 
                                 else 
                                 {
-                                    emptyCell(colIndex:colIndex, 
+                                    emptyCell(colIndex:colIndex, row:row, 
                                               height:row.height ?? rowHeight,
                                               isRowSelected:isRowSelected)
                                 }
@@ -145,13 +154,18 @@ struct SpreadsheetTableView:View
     #if os(iOS)
         .background(Color(uiColor:UIColor.systemBackground))
     #endif
-        .sheet(isPresented: $showingCellDetail)
-        {
-            if let cell = selectedCellForDetail 
-            {
-                CellDetailView(cell: cell, worksheet: worksheet)
-            }
+        .sheet(item: $selectedCellForDetail)
+        { cell in
+            CellDetailView(cell: cell, worksheet: worksheet)
         }
+//  // <<CHICKEN-TRACKS>> (2026-12-16) retired Bool form:
+//        .sheet(isPresented: $showingCellDetail)
+//        {
+//            if let cell = selectedCellForDetail 
+//            {
+//                CellDetailView(cell: cell, worksheet: worksheet)
+//            }
+//        }
 
     }   // End of var body:some View.
     
@@ -221,6 +235,7 @@ struct SpreadsheetTableView:View
             .font(.system(size:12, weight:isSelected ? .bold : .medium))
             .foregroundColor(.white)
             .frame(width:rowNumberWidth, height:height)
+            .clipped()
             .background(isSelected ? Color.orange.opacity(0.9) : Color.blue.opacity(0.6))
             .border(isSelected ? Color.orange : Color.gray.opacity(0.3), width:isSelected ? 2.0 : 0.5)
             .contentShape(Rectangle())
@@ -246,21 +261,31 @@ struct SpreadsheetTableView:View
     
     // MARK: - Priority #4: Enhanced Data Cell with Row Highlighting...
     
-    private func dataCell(cell:SpreadsheetXMLCell, height:CGFloat, isRowSelected:Bool)->some View
+    private func dataCell(cell:SpreadsheetXMLCell, row:SpreadsheetXMLRow, height:CGFloat, isRowSelected:Bool)->some View
     {
-        
-        let isCellSelected = selectedCell == cell.id
-        
-        return Text(cell.displayValue)
-            .font(.system(size:13))
-            .foregroundColor(cellTextColor(for:cell))
+
+        let isCellSelected:Bool                 = (selectedCell == cell.id)
+        let style:SpreadsheetXMLStyle?          = AppSpreadsheetStyleResolver.style(for:cell, row:row, styles:styles)
+        let look:AppConditionalLook?            = conditionalLooks[AppConditionalFormatCache.key(row:row.rowIndex, col:cell.columnIndex)]
+        let fill:Color?                         = color(hex:(look?.sFill ?? style?.fillColor))        // a rule that is true beats the cell's own fill
+
+        // <<CHICKEN-TRACKS>> (2026-11-02) Drawn the way Excel shows the file: the cell's fill, font (color/bold/italic), alignment,
+        //                    number format (e.g. "$"#,##0.00) and heavier per-side borders. Tiny rows (a 2-pt shaded separator
+        //                    row) are clipped and lose the text padding so the row stays the height the file says.
+
+        return Text(displayText(for:cell, style:style))
+            .font(cellFont(style))
+            .foregroundColor(cellTextColor(for:cell, style:style, hasFill:(fill != nil), fontOverride:look?.sFont))
             .lineLimit(3)
             .truncationMode(.tail)
             .padding(.horizontal, 6)
-            .padding(.vertical, 4)
-            .frame(width:columnWidth(for:cell.columnIndex), height:height, alignment:cellAlignment(for:cell))
-            .background(cellBackground(for:cell, isSelected:isCellSelected, isRowSelected:isRowSelected))
+            .padding(.vertical, (height < 28 ? 0 : 4))
+            .frame(width:columnWidth(for:cell.columnIndex), height:height, alignment:cellAlignment(for:cell, style:style))
+            .clipped()
+            .background(cellBackground(fill:fill))
+            .overlay(selectionHighlight(isSelected:isCellSelected, isRowSelected:isRowSelected))
             .border(isRowSelected ? Color.orange.opacity(0.6) : Color.gray.opacity(0.3), width:isRowSelected ? 1.5 : 0.5)
+            .overlay(styleBorders(style, hasFill:(fill != nil)))
             .contentShape(Rectangle())
             .onTapGesture 
             {
@@ -269,7 +294,7 @@ struct SpreadsheetTableView:View
                 selectedRowIndex      = nil
                 selectedCell          = cell.id
                 selectedCellForDetail = cell
-                showingCellDetail     = true
+//                showingCellDetail     = true
 
                 appLogMsg("\(ClassInfo.sClsDisp) Cell tapped: [\(cell.displayValue)] at column [\(cell.columnIndex)] - showing detail sheet...")
             }
@@ -278,21 +303,185 @@ struct SpreadsheetTableView:View
     
     // MARK: - Priority #4: Enhanced Empty Cell with Row Highlighting...
     
-    private func emptyCell(colIndex:Int, height:CGFloat, isRowSelected:Bool)->some View
+    private func emptyCell(colIndex:Int, row:SpreadsheetXMLRow, height:CGFloat, isRowSelected:Bool)->some View
     {
-        
-        Rectangle()
-            .fill(isRowSelected ? Color.orange.opacity(0.15) : Color.clear)
+
+        // A cell with no entry in the row takes the ROW's style (a shaded/bordered row) - that is how Excel reads SpreadsheetML...
+
+        let style:SpreadsheetXMLStyle? = (row.styleID.flatMap { styles[$0] })
+        let fill:Color?                = color(hex:style?.fillColor)
+
+        return Rectangle()
+            .fill(fill ?? Color.clear)
             .frame(width:columnWidth(for:colIndex), height:height)
+            .overlay(selectionHighlight(isSelected:false, isRowSelected:isRowSelected))
             .border(isRowSelected ? Color.orange.opacity(0.6) : Color.gray.opacity(0.3), 
                     width:isRowSelected ? 1.5 : 0.5)
+            .overlay(styleBorders(style, hasFill:(fill != nil)))
 
     }   // End of private func emptyCell(colIndex:Int, height:CGFloat, isRowSelected:Bool)->some View.
     
     // MARK: - Cell Styling:
     
-    private func cellTextColor(for cell:SpreadsheetXMLCell)->Color
+    // MARK: - Excel-style formatting helpers (2026-11-02):
+
+    /// "#RRGGBB" -> Color (nil for anything else).
+    private func color(hex sHex:String?)->Color?
     {
+
+        guard var s = sHex
+        else
+        {
+            return nil
+        }
+
+        if s.hasPrefix("#") { s.removeFirst() }
+
+        guard s.count == 6, let iValue = UInt32(s, radix:16)
+        else
+        {
+            return nil
+        }
+
+        return Color(red:  Double((iValue >> 16) & 0xFF) / 255.0,
+                     green:Double((iValue >> 8)  & 0xFF) / 255.0,
+                     blue: Double( iValue        & 0xFF) / 255.0)
+
+    }   // End of private func color(hex:)->Color?.
+
+    /// The number-format-aware text for a cell (falls back to the normal display value).
+    private func displayText(for cell:SpreadsheetXMLCell, style:SpreadsheetXMLStyle?)->String
+    {
+
+        if (cell.type == .number),
+           let sFormatted = AppSpreadsheetStyleResolver.formattedNumber(cell.value, format:style?.numberFormat)
+        {
+            return sFormatted
+        }
+
+        return cell.displayValue
+
+    }   // End of private func displayText(for:style:)->String.
+
+    private func cellFont(_ style:SpreadsheetXMLStyle?)->Font
+    {
+
+        var font:Font = .system(size:13, weight:((style?.bold == true) ? .bold : .regular))
+
+        if (style?.italic == true)
+        {
+            font = font.italic()
+        }
+
+        return font
+
+    }   // End of private func cellFont(_:)->Font.
+
+    /// The cell's own (unselected) background: its fill, else the normal screen background.
+    private func cellBackground(fill:Color?)->Color
+    {
+
+        if let fill = fill
+        {
+            return fill
+        }
+
+    #if os(macOS)
+        return Color(nsColor: .windowBackgroundColor)
+    #else
+        return Color(uiColor:UIColor.systemBackground)
+    #endif
+
+    }   // End of private func cellBackground(fill:)->Color.
+
+    /// Selection tints sit ON TOP of the fill so a shaded cell stays recognizable while selected.
+    @ViewBuilder
+    private func selectionHighlight(isSelected:Bool, isRowSelected:Bool)->some View
+    {
+
+        if (isSelected)
+        {
+            Color.blue.opacity(0.3)
+        }
+        else if (isRowSelected)
+        {
+            Color.orange.opacity(0.25)
+        }
+        else
+        {
+            Color.clear
+        }
+
+    }   // End of private func selectionHighlight(isSelected:isRowSelected:)->some View.
+
+    /// Heavier per-side borders from the file's style (Excel thin/medium/thick), drawn over the light grid lines.
+    @ViewBuilder
+    private func styleBorders(_ style:SpreadsheetXMLStyle?, hasFill:Bool)->some View
+    {
+
+        if let style = style, !style.borders.isEmpty
+        {
+            let line:Color = (hasFill ? Color.black : Color.primary)
+
+            ZStack
+            {
+                if let w = style.borders["Top"]
+                {
+                    VStack(spacing:0) { Rectangle().fill(line).frame(height:borderWidth(w)); Spacer(minLength:0) }
+                }
+
+                if let w = style.borders["Bottom"]
+                {
+                    VStack(spacing:0) { Spacer(minLength:0); Rectangle().fill(line).frame(height:borderWidth(w)) }
+                }
+
+                if let w = style.borders["Left"]
+                {
+                    HStack(spacing:0) { Rectangle().fill(line).frame(width:borderWidth(w)); Spacer(minLength:0) }
+                }
+
+                if let w = style.borders["Right"]
+                {
+                    HStack(spacing:0) { Spacer(minLength:0); Rectangle().fill(line).frame(width:borderWidth(w)) }
+                }
+            }
+            .allowsHitTesting(false)
+        }
+
+    }   // End of private func styleBorders(_:hasFill:)->some View.
+
+    private func borderWidth(_ iWeight:Int)->CGFloat
+    {
+        return ((iWeight >= 3) ? 2.5 : ((iWeight == 2) ? 1.5 : 1.0))
+    }
+
+
+    private func cellTextColor(for cell:SpreadsheetXMLCell, style:SpreadsheetXMLStyle?, hasFill:Bool, fontOverride:String? = nil)->Color
+    {
+
+        // The file's font color wins. On a filled cell it is always honored (default black - fills are light); on an unfilled cell pure
+        // black/white would vanish against the app's own light/dark background, so those keep the adaptive default...
+
+        if let sHex = (fontOverride ?? style?.fontColor), let c = color(hex:sHex)
+        {
+            if (hasFill)
+            {
+                return c
+            }
+
+            if (sHex.uppercased() != "#000000" && sHex.uppercased() != "#FFFFFF")
+            {
+                return c
+            }
+
+            return .primary
+        }
+
+        if (hasFill)
+        {
+            return .black
+        }
+
         
         switch cell.type
         {
@@ -308,7 +497,7 @@ struct SpreadsheetTableView:View
             return .primary
         }
 
-    }   // End of private func cellTextColor(for cell:SpreadsheetXMLCell)->Color.
+    }   // End of private func cellTextColor(for:style:hasFill:)->Color.
     
     // MARK: - Priority #4: Enhanced Cell Background with Row Highlighting...
     
@@ -338,8 +527,23 @@ struct SpreadsheetTableView:View
 
     }   // End of private func cellBackground(for cell:SpreadsheetXMLCell, isSelected:Bool, isRowSelected:Bool)->Color.
     
-    private func cellAlignment(for cell:SpreadsheetXMLCell)->Alignment
+    private func cellAlignment(for cell:SpreadsheetXMLCell, style:SpreadsheetXMLStyle?)->Alignment
     {
+
+        // The file's horizontal alignment wins over the by-type default...
+
+        switch style?.horizontal?.lowercased()
+        {
+        case "center", "centeracrossselection":
+            return .center
+        case "right":
+            return .trailing
+        case "left":
+            return .leading
+        default:
+            break
+        }
+
         
         switch cell.type
         {
@@ -351,14 +555,14 @@ struct SpreadsheetTableView:View
             return .leading
         }
 
-    }   // End of private func cellAlignment(for cell:SpreadsheetXMLCell)->Alignment.
+    }   // End of private func cellAlignment(for:style:)->Alignment.
     
     // MARK: - Column Width Management:
     
     private func columnWidth(for index:Int)->CGFloat
     {
         
-        return columnWidths[index] ?? defaultCellWidth
+        return columnWidths[index] ?? worksheet.columnWidths[index] ?? defaultCellWidth        // <<CHICKEN-TRACKS>> (2026-11-02) the file's own widths before the default
 
     }   // End of private func columnWidth(for index:Int)->CGFloat.
     

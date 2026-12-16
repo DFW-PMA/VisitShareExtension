@@ -30,7 +30,7 @@ enum AppXlsxValue:Equatable
     case error(String)
 }
 
-@JmEntityInfo(vers:"v1.0101")
+@JmEntityInfo(vers:"v1.0202")
 final class AppXlsxFormulaEngine
 {
 
@@ -179,6 +179,14 @@ final class AppXlsxFormulaEngine
         }
 
     }   // End of func cellValue(sheet:row:col:).
+
+    /// Evaluates an arbitrary R1C1 formula (e.g. a conditional-formatting rule) as if it were entered in cell (iRow, iCol) of sheet iSheet (all 0-based).
+    func evaluateFormula(_ sFormula:String, sheet iSheet:Int, row iRow:Int, col iCol:Int)->AppXlsxValue
+    {
+
+        return evaluate(parsedFormula(sFormula), sheet:iSheet, row:iRow, col:iCol)
+
+    }   // End of func evaluateFormula(_:sheet:row:col:).
 
     // MARK: - Parsing
 
@@ -865,6 +873,61 @@ final class AppXlsxFormulaEngine
             }
 
             return v
+        // <<CHICKEN-TRACKS>> (2026-11-02) LEN / TRIM - the BigTest report's conditional-formatting rules are LEN(TRIM(cell)) ("this cell has text"),
+        //                    which the grid evaluates to draw Excel's red highlight.
+        // ISERROR / NOT - Excel's own copy of the report has conditional-format rules like NOT(ISERROR(SEARCH(".88",cell)))...
+        case "ISERROR":
+            guard listArgs.count == 1
+            else
+            {
+                return .error("#VALUE!")
+            }
+
+            if case .error = eval(listArgs[0]) { return .bool(true) }
+
+            return .bool(false)
+        case "NOT":
+            guard listArgs.count == 1
+            else
+            {
+                return .error("#VALUE!")
+            }
+
+            let v:AppXlsxValue = eval(listArgs[0])
+
+            if case .error = v { return v }
+
+            switch toBool(v)
+            {
+            case .success(let b):
+                return .bool(!b)
+            case .failure(let e):
+                return .error(e.message)
+            }
+        case "LEN":
+            guard listArgs.count == 1
+            else
+            {
+                return .error("#VALUE!")
+            }
+
+            let v:AppXlsxValue = eval(listArgs[0])
+
+            if case .error = v { return v }
+
+            return .number(Double(toText(v).count))
+        case "TRIM":
+            guard listArgs.count == 1
+            else
+            {
+                return .error("#VALUE!")
+            }
+
+            let v:AppXlsxValue = eval(listArgs[0])
+
+            if case .error = v { return v }
+
+            return .text(toText(v).components(separatedBy:" ").filter { !$0.isEmpty }.joined(separator:" "))
         case "ISNUMBER":
             guard listArgs.count == 1
             else
