@@ -2,7 +2,9 @@
 //  AppGlobalInfo.swift
 //  <<< App 'dependent' >>>
 //
-//  AppGlobalInfo.swift - v1.8401...
+//  AppGlobalInfo.swift - v1.8601...
+//  Updated by        Daryl Cox on 12/18/2026. (Documentation updates in the source...)
+//  Updated by Claude/Daryl Cox on 12/17/2026. (Requires "-DINSTANTIATE_VV_AUTOMATION" -> Added 'bInstantiateVVAutomation' for the Jenkins 'AutomatedSaturdayReports' URL bridge - Debug builds on SDMM198/DRCMBP6 ONLY)
 //  Updated by        Daryl Cox on 12/10/2026. (Added a 2nd iPad device for DFW-PMA for Amazon (her new iPad))
 //  Updated by        Daryl Cox on 11/19/2026. (Added an iPad device for DFW-PMA for Amazon)
 //  Updated by        Daryl Cox on 11/13/2026. (Added an iPhone Duo <Simulator> device for DFW-PMA)
@@ -293,9 +295,9 @@ enum AppGlobalFoldHingeStatus:Int, CaseIterable
 {
 
     case appGlobalFoldHingeStatusUndefined     = 0     // Not yet reported - true for the entire life of
-                                                        // the process on any non-foldable device, which
-                                                        // is the expected value on nearly every app's
-                                                        // hardware today...
+                                                       // the process on any non-foldable device, which
+                                                       // is the expected value on nearly every app's
+                                                       // hardware today...
     case appGlobalFoldHingeStatusClosed        = 1     // Folded flat, closed...
     case appGlobalFoldHingeStatusPartiallyOpen = 2     // Mid-fold - the 'division' reserved region is active...
     case appGlobalFoldHingeStatusFullyOpen     = 3     // Fully unfolded, flat open...
@@ -435,6 +437,7 @@ public class AppGlobalInfo:NSObject
     //                              ENABLE_APP_LEGACY_CORELOC2
     //                              ENABLE_APP_DELEGATE_EXTENSIONS
     //                              ENABLE_DRC_BUILD_DISTRIBUTION
+    //                              INSTANTIATE_VV_AUTOMATION                      // (Debug builds on SDMM198/DRCMBP6 ONLY - never Release)
     //                              INSTANTIATE_APP_VV
     //                              INSTANTIATE_APP_VV_UIKIT_ALERTS
     //                              INSTANTIATE_APP_VMA
@@ -805,6 +808,19 @@ public class AppGlobalInfo:NSObject
     static let bInstantiateAppiPhoneDuoHinge:Bool                        =
     {
     #if INSTANTIATE_APP_IPHONEDUOHINGE
+        return true
+    #else
+        return false
+    #endif
+    }()
+
+    // <<CHICKEN-TRACKS>> 12/17/2026 - Jenkins 'AutomatedSaturdayReports' URL bridge (probe/reports routes + loopback callback).
+    //                                 Set ONLY in the Debug 'OTHER_SWIFT_FLAGS' of the build installed on SDMM198/DRCMBP6 - never in Release
+    //                                 (JMAAppArchiver builds Release for the Therapists, so the code is not even compiled into those builds).
+
+    static let bInstantiateVVAutomation:Bool                             =
+    {
+    #if INSTANTIATE_VV_AUTOMATION
         return true
     #else
         return false
@@ -2078,6 +2094,7 @@ public class AppGlobalInfo:NSObject
         appLogMsg("\(sCurrMethodDisp) 'AppGlobalInfo.bInstantiateAppGlobalMemoryOverlay' is [\(String(describing: AppGlobalInfo.bInstantiateAppGlobalMemoryOverlay))]...")
         appLogMsg("\(sCurrMethodDisp) 'AppGlobalInfo.bInstantiateVVScreenCaptureOverlay' is [\(String(describing: AppGlobalInfo.bInstantiateVVScreenCaptureOverlay))]...")
         appLogMsg("\(sCurrMethodDisp) 'AppGlobalInfo.bInstantiateAppiPhoneDuoHinge' is [\(String(describing: AppGlobalInfo.bInstantiateAppiPhoneDuoHinge))]...")
+        appLogMsg("\(sCurrMethodDisp) 'AppGlobalInfo.bInstantiateVVAutomation' is [\(String(describing: AppGlobalInfo.bInstantiateVVAutomation))]...")
 
         appLogMsg("\(sCurrMethodDisp) 'AppGlobalInfo.eUseLatitudeLongitudePrecision' is [\(String(describing: AppGlobalInfo.eUseLatitudeLongitudePrecision))]...")
         appLogMsg("\(sCurrMethodDisp) 'AppGlobalInfo.bAppIsADrcBuildDistribution' is [\(String(describing: AppGlobalInfo.bAppIsADrcBuildDistribution))]...")

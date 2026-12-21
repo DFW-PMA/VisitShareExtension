@@ -24,7 +24,7 @@ import UserMessagingPlatform
 //@available(macOS 15, *)
 @available(iOS 14.0, *)
 @objc(JmAppDelegateVisitor)
-@JmEntityInfo(vers:"v1.8801")
+@JmEntityInfo(vers:"v1.8901")
 public class JmAppDelegateVisitor:NSObject, ObservableObject
 {
 
@@ -5483,12 +5483,32 @@ public class JmAppDelegateVisitor:NSObject, ObservableObject
         multipartRequestInfo.sAppFileMimeType             = emailFileMimeType
         multipartRequestInfo.dataAppFile                  = Data(referencing:emailFileData)
 
+        // <<CHICKEN-TRACKS>> 12/17/2026 - Jenkins 'AutomatedSaturdayReports' delivery mode (default OFF = the normal server upload, unchanged).
+        //                                 When the URL 'reports' route has switched it ON, this ONE choke point re-targets every report upload to the
+        //                                 loopback listener (http://127.0.0.1:<port>/<token>) and bypasses the 'uploaded' alert.  Compiled ONLY with
+        //                                 "-DINSTANTIATE_VV_AUTOMATION" (VV Debug build on SDMM198/DRCMBP6) - no other app/build sees this code.
+
+        var bAlertIsBypassedForUpload:Bool                = alertIsBypassed
+
+    #if INSTANTIATE_VV_AUTOMATION
+        if let sAutomationUploadURL = VVAutomationDelivery.vvAutomationDelivery.getActiveUploadURL()
+        {
+            multipartRequestInfo.sAppUploadURL            = sAutomationUploadURL
+            bAlertIsBypassedForUpload                     = true
+
+            appLogMsg("\(sCurrMethodDisp) <VVAutomation> Delivery mode is ON - the 'upload' of [\(emailSourceFilename)] is re-targeted to [\(sAutomationUploadURL)] - alert bypassed...")
+        }
+    #endif
+
         appLogMsg("\(sCurrMethodDisp) The 'upload' is using 'multipartRequestInfo' of [\(String(describing: multipartRequestInfo.toString()))]...")
 
         // Send the 'upload' to the Server...
 
+    //  <<CHICKEN-TRACKS>> 12/17/2026 - 'alertIsBypassed' replaced by 'bAlertIsBypassedForUpload' (same value unless the Jenkins delivery mode is ON):
+    //  let multipartRequestDriver:MultipartRequestDriver = MultipartRequestDriver(bGenerateResponseLongMsg:false, 
+    //                                                                             bAlertIsBypassed:alertIsBypassed)
         let multipartRequestDriver:MultipartRequestDriver = MultipartRequestDriver(bGenerateResponseLongMsg:false, 
-                                                                                   bAlertIsBypassed:alertIsBypassed)
+                                                                                   bAlertIsBypassed:bAlertIsBypassedForUpload)
 
         appLogMsg("\(sCurrMethodDisp) Calling 'multipartRequestDriver.executeMultipartRequest(multipartRequestInfo:)' - 'alertIsBypassed' is [\(alertIsBypassed)]...")
 
