@@ -13,20 +13,10 @@ import SwiftUI
 // View for displaying JSON data with expandable sections
 // Used when XML file is not a valid spreadsheet
 
-@JmEntityInfo(vers:"v1.0501")
+@JmEntityInfo(vers:"v1.0601")
 struct AppJsonDisplayView:View
 {
     
-    //  struct ClassInfo
-    //  {
-        //  static let sClsId        = "AppJsonDisplayView"
-        //  static let sClsVers      = "v1.0501"
-        //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2026. All rights reserved."
-        //  static let bClsTrace     = true
-        //  static let bClsFileLog   = true
-    //  }
-
     // MARK: - Properties
     
                        let items:[JsonDisplayItem]
@@ -41,19 +31,13 @@ struct AppJsonDisplayView:View
     private var filteredItems:[JsonDisplayItem]
     {
         guard !searchText.isEmpty
-        else 
-        {
-            return items
-        }
+        else { return items }
         
         return items.filter 
         { item in
-
             item.key.localizedCaseInsensitiveContains(searchText) ||
             item.value.localizedCaseInsensitiveContains(searchText)
-
         }
-
     }
 
     #if os(macOS)
@@ -66,7 +50,6 @@ struct AppJsonDisplayView:View
     
     var body: some View
     {
-
         VStack(spacing:0)
         {
             // Header...
@@ -109,7 +92,6 @@ struct AppJsonDisplayView:View
         {
             appLogMsg("✓ AppJsonDisplayView: Appeared with #(\(items.count)) item(s)...")
         }
-
     }
     
     // MARK: - Subviews
@@ -120,7 +102,6 @@ struct AppJsonDisplayView:View
         {
             Image(systemName:"doc.text.magnifyingglass")
                 .foregroundStyle(.blue)
-            
             Text("JSON Data")
                 .font(.headline)
             
@@ -151,7 +132,6 @@ struct AppJsonDisplayView:View
         {
             ForEach(filteredItems) 
             { item in
-
                 if item.isExpandable 
                 {
                     DisclosureGroup(
@@ -231,12 +211,10 @@ struct AppJsonDisplayView:View
     #if os(iOS)
         .listStyle(.insetGrouped)
     #endif
-        
     }
     
     private func childItemView(_ item:JsonDisplayItem, depth:Int)->AnyView 
     {
-
         AnyView(
             Group 
             {
@@ -294,8 +272,7 @@ struct AppJsonDisplayView:View
                 }
             }
         )
-
-    }   // End of private func childItemView(_ item:JsonDisplayItem, depth:Int)->AnyView.
+    }
     
     private func itemRowView(_ item:JsonDisplayItem)->some View
     {
@@ -326,8 +303,7 @@ struct AppJsonDisplayView:View
                 .truncationMode(.tail)
         }
         .padding(.vertical, 4)
-
-    }   // End of private func itemRowView(_ item:JsonDisplayItem)->some View.
+    }
     
     private var emptySearchView:some View
     {
@@ -336,10 +312,8 @@ struct AppJsonDisplayView:View
             Image(systemName: "magnifyingglass")
                 .font(.system(size:48))
                 .foregroundStyle(.secondary)
-            
             Text("No Results")
                 .font(.headline)
-            
             Text("No items match '\(searchText)'")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
@@ -376,7 +350,6 @@ struct AppJsonDisplayView:View
         Button
         {
             showRawView = true
-
             appLogMsg("→ AppJsonDisplayView: Opening raw data view")
         } 
         label:
@@ -388,7 +361,6 @@ struct AppJsonDisplayView:View
     
     private func contextMenuButtons(for item:JsonDisplayItem)->some View
     {
-
         Group 
         {
             Button
@@ -444,19 +416,16 @@ struct AppJsonDisplayView:View
                 Label("Copy Key", systemImage: "key")
             }
         }
-
-    }   // End of private func contextMenuButtons(for item:JsonDisplayItem)->some View.
+    }
     
     // MARK: - Private Methods
     
     private func expandAllItems()
     {
-
         appLogMsg("→ AppJsonDisplayView: Expanding all items")
         
         func addAllIds(_ items:[JsonDisplayItem])
         {
-
             for item in items
             {
                 if item.isExpandable
@@ -465,29 +434,21 @@ struct AppJsonDisplayView:View
                     addAllIds(item.children)
                 }
             }
-
-        }   // End of func addAllIds(_ items:[JsonDisplayItem]).
+        }
         
         addAllIds(items)
-
         appLogMsg("✓ AppJsonDisplayView: Expanded #(\(expandedItems.count)) item(s)...")
-
-    }   // End of private func expandAllItems().
+    }
     
     private func collapseAllItems()
     {
-
         appLogMsg("→ AppJsonDisplayView: Collapsing all items")
-
         expandedItems.removeAll()
-
         appLogMsg("✓ AppJsonDisplayView: All items collapsed")
-
-    }   // End of private func collapseAllItems().
+    }
     
     private func expandItem(_ item:JsonDisplayItem, recursively:Bool)
     {
-
         expandedItems.insert(item.id.uuidString)
         
         if recursively
@@ -499,12 +460,10 @@ struct AppJsonDisplayView:View
         }
         
         appLogMsg("✓ AppJsonDisplayView: Expanded item '\(item.key)'\(recursively ? " and children" : "")...")
-
-    }   // End of private func expandItem(_ item:JsonDisplayItem, recursively:Bool).
+    }
     
     private func collapseItem(_ item:JsonDisplayItem, recursively:Bool)
     {
-
         expandedItems.remove(item.id.uuidString)
         
         if recursively
@@ -516,8 +475,7 @@ struct AppJsonDisplayView:View
         }
         
         appLogMsg("✓ AppJsonDisplayView: Collapsed item '\(item.key)'\(recursively ? " and children" : "")...")
-
-    }   // End of private func collapseItem(_ item:JsonDisplayItem, recursively:Bool).
+    }
     
 }   // End of struct AppJsonDisplayView:View.
 
@@ -525,25 +483,16 @@ struct AppJsonDisplayView:View
 
 // Displays raw XML/JSON text content...
 
-@JmEntityInfo(vers:"v1.0301")
+@JmEntityInfo(vers:"v1.0501")
 struct RawDataView:View
 {
     
-    //  struct ClassInfo
-    //  {
-        //  static let sClsId        = "RawDataView"
-        //  static let sClsVers      = "v1.0301"
-        //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2026. All rights reserved."
-        //  static let bClsTrace     = true
-        //  static let bClsFileLog   = true
-    //  }
-
     // MARK: - Properties
 
-    @Environment(\.dismiss) private var dismiss
+//  @Environment(\.dismiss)                 var dismiss
+    @Environment(\.presentationMode)        var presentationMode
     
-                       let data:Data
+                   let data:Data
     
     @State private var displayText:String     = ""
     @State private var fontSize:CGFloat       = 12
@@ -562,7 +511,6 @@ struct RawDataView:View
     
     var body:some View
     {
-
         NavigationStack
         {
             ZStack
@@ -575,7 +523,6 @@ struct RawDataView:View
                     {
                         ProgressView()
                             .scaleEffect(1.5)
-                        
                         Text("Loading \(formatByteCount(data.count))...")
                             .font(.caption)
                             .foregroundStyle(.secondary)
@@ -590,10 +537,8 @@ struct RawDataView:View
                         Image(systemName:"exclamationmark.triangle.fill")
                             .font(.system(size:48))
                             .foregroundStyle(.orange)
-                        
                         Text("Loading Error")
                             .font(.headline)
-                        
                         Text(error)
                             .font(.caption)
                             .foregroundStyle(.secondary)
@@ -623,13 +568,13 @@ struct RawDataView:View
         #endif
             .toolbar
             {
-                ToolbarItem(placement:.cancellationAction)
-                {
-                    Button("Done")
-                    {
-                        dismiss()
-                    }
-                }
+            //  ToolbarItem(placement:.cancellationAction)
+            //  {
+            //      Button("Done")
+            //      {
+            //          dismiss()
+            //      }
+            //  }
                 
                 ToolbarItemGroup(placement:.primaryAction)
                 {
@@ -673,6 +618,24 @@ struct RawDataView:View
                         Image(systemName:"doc.on.doc")
                     }
                     .disabled(isLoading || displayText.isEmpty)
+
+                    Button
+                    {
+                        let _ = appLogMsg("\(ClassInfo.sClsDisp).Button(Xcode).'Dismiss' pressed...")
+                        self.presentationMode.wrappedValue.dismiss()
+                    }
+                    label:
+                    {
+                        VStack(alignment:.center)
+                        {
+                            Label("", systemImage:"xmark.circle")
+                                .help(Text("Dismiss this Screen"))
+                                .imageScale(.small)
+                            Text("Dismiss")
+                                .font(.caption2)
+                        }
+                    }
+                    .padding()
                 }
             }
             .task
@@ -680,16 +643,11 @@ struct RawDataView:View
                 await loadTextAsync()
             }
         }
-
     }
     
     private func loadTextAsync() async
     {
-
-        //  let sCurrMethod:String     = #function
-        //  let sCurrMethodDisp:String = "\(ClassInfo.sClsDisp)'"+sCurrMethod+"':"
         let sCurrMethodDisp:String = #JmCurrentMethodInfo
-
         appLogMsg("\(sCurrMethodDisp) Loading text from data of #(\(data.count)) byte(s)...")
         
         // Check if this is a large file...
@@ -723,7 +681,6 @@ struct RawDataView:View
             }
             
             return .success(text)
-            
         }.value
         
         // Update UI on main thread...
@@ -735,33 +692,25 @@ struct RawDataView:View
             case .success(let text):
                 displayText = text
                 isLoading   = false
-                
                 appLogMsg("\(sCurrMethodDisp) Successfully loaded #(\(text.count)) character(s)...")
-                
             case .failure(let error):
                 loadError = error.localizedDescription
                 isLoading = false
-                
                 appLogMsg("\(sCurrMethodDisp) Failed to decode data - Error: [\(error.localizedDescription)]!")
             }
         }
-
-    }   // End of private func loadTextAsync() async.
+    }
     
     private func formatByteCount(_ bytes:Int)->String
     {
-
         let formatter = ByteCountFormatter()
-        
-        formatter.allowedUnits        = [.useKB, .useMB]
-        formatter.countStyle          = .file
-        formatter.includesUnit        = true
-        formatter.includesCount       = true
+        formatter.allowedUnits            = [.useKB, .useMB]
+        formatter.countStyle              = .file
+        formatter.includesUnit            = true
+        formatter.includesCount           = true
         formatter.includesActualByteCount = false
-        
         return formatter.string(fromByteCount:Int64(bytes))
-
-    }   // End of private func formatByteCount(_ bytes:Int)->String.
+    }
     
 }   // End of struct RawDataView:View.
 
