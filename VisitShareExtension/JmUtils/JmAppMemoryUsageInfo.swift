@@ -3,7 +3,7 @@
 //  CinemaPack
 //
 //  Created by Claude/Daryl Cox on 03/12/2026.
-//  Copyright © JustMacApps 2023-2026. All rights reserved.
+//  Copyright © JustMacApps 2023-2027. All rights reserved.
 //
 
 import JmEntityInfo
@@ -22,7 +22,7 @@ struct JmAppMemoryUsageInfo:Codable
         //  static let sClsId        = "JmAppMemoryUsageInfo"
         //  static let sClsVers      = "v1.0201"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"):"
-        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2026. All Rights Reserved."
+        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2027. All Rights Reserved."
         //  static let bClsTrace     = false
         //  static let bClsFileLog   = true
     //  }

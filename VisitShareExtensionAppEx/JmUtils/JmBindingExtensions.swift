@@ -3,7 +3,7 @@
 //  JmUtils_Library
 //
 //  First version created by Daryl Cox on 03/07/2025.
-//  Copyright © JustMacApps 2023-2026. All rights reserved.
+//  Copyright © JustMacApps 2023-2027. All rights reserved.
 //
 
 import Foundation

@@ -3,7 +3,7 @@
 //  JMABigTestReview
 //
 //  Created by Daryl Cox on 09/10/2026.
-//  Copyright © JustMacApps 2023-2026. All rights reserved.
+//  Copyright © JustMacApps 2023-2027. All rights reserved.
 //
 
 import JmEntityInfo

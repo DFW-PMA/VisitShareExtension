@@ -3,7 +3,7 @@
 //  AnyPack
 //
 //  Created by JustMacApps.net on 04/27/2026.
-//  Copyright © JustMacApps 2023-2026. All rights reserved.
+//  Copyright © JustMacApps 2023-2027. All rights reserved.
 //
 //  NOTE: Shared viewer used by both AnyPack (ContentView) and
 //        VMA (AppGeneralFileView).  When the SPM shared-module migration
@@ -51,7 +51,7 @@ struct AppMarkdownViewerView:View
         //  static let sClsId        = "AppMarkdownViewerView"
         //  static let sClsVers      = "v1.0401"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2026. All Rights Reserved."
+        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2027. All Rights Reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }

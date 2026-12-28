@@ -3,7 +3,7 @@
 //  JmUtils_Library
 //
 //  Created by JustMacApps.net on 08/24/2024.
-//  Copyright © JustMacApps 2023-2026. All rights reserved.
+//  Copyright © JustMacApps 2023-2027. All rights reserved.
 //
 
 import JmEntityInfo
@@ -33,7 +33,7 @@ public class JmAppDelegateVisitor:NSObject, ObservableObject
         //  static let sClsId        = "JmAppDelegateVisitor"
         //  static let sClsVers      = "v1.8401"
         //  static let sClsDisp      = sClsId+"(.swift).("+sClsVers+"):"
-        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2026. All Rights Reserved."
+        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2027. All Rights Reserved."
         //  static let bClsTrace     = false
         //  static let bClsFileLog   = true
     //  }

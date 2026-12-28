@@ -3,7 +3,7 @@
 //  AnyPack
 //
 //  Created by JustMacApps.net on 04/08/2026.
-//  Copyright © 2023-2026 JustMacApps. All rights reserved.
+//  Copyright © 2023-2027 JustMacApps. All rights reserved.
 //
 
 import JmEntityInfo

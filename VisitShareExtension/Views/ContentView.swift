@@ -3,7 +3,7 @@
 //  VisitShareExtension
 //
 //  Main view showing instructions and available target apps
-//  Copyright © JustMacApps 2023-2026. All rights reserved.
+//  Copyright © JustMacApps 2023-2027. All rights reserved.
 //
 
 import JmEntityInfo
@@ -19,7 +19,7 @@ struct ContentView:View
         //  static let sClsId        = "ContentView"
         //  static let sClsVers      = "v1.0601"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2026. All Rights Reserved."
+        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2027. All Rights Reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }

@@ -4,7 +4,7 @@
 //
 //  Extracted from JMASample2FAValidatorApp.swift
 //  Created by JustMacApps.net
-//  Copyright © JustMacApps 2023-2026. All Rights Reserved.
+//  Copyright © JustMacApps 2023-2027. All Rights Reserved.
 //
 //  Provides HOTP-based developer unlock gating for JustMacApps production apps.
 //
@@ -107,7 +107,7 @@ class JmDeveloperUnlockManager:ObservableObject
         //  static let sClsId        = "JmDeveloperUnlockManager"
         //  static let sClsVers      = "v1.0103"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2026. All Rights Reserved."
+        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2027. All Rights Reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }

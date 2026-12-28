@@ -3,7 +3,7 @@
 //  <<< App 'dependent' >>>
 //
 //  Created by JustMacApps.net on 07/19/2024.
-//  Copyright © JustMacApps 2023-2026. All rights reserved.
+//  Copyright © JustMacApps 2023-2027. All rights reserved.
 //
 
 import JmEntityInfo
@@ -22,7 +22,7 @@ class JmUIAppDelegate:NSObject, UIApplicationDelegate, ObservableObject
         //  static let sClsId        = "JmUIAppDelegate"
         //  static let sClsVers      = "v1.2403"
         //  static let sClsDisp      = sClsId+"(.swift).("+sClsVers+"):"
-        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2026. All Rights Reserved."
+        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2027. All Rights Reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }

@@ -3,7 +3,7 @@
 //  SpreadsheetXMLViewer
 //
 //  Created by Claude/Daryl Cox on 11/19/2025.
-//  Copyright © JustMacApps 2023-2026. All rights reserved.
+//  Copyright © JustMacApps 2023-2027. All rights reserved.
 //
 
 import JmEntityInfo
@@ -43,7 +43,7 @@ struct SpreadsheetXMLWorkbook:Identifiable
         //  static let sClsId        = "SpreadsheetXMLWorkbook"
         //  static let sClsVers      = "v1.0101"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2026. All rights reserved."
+        //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2027. All rights reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }
@@ -108,7 +108,7 @@ struct SpreadsheetXMLWorksheet:Identifiable
         //  static let sClsId        = "SpreadsheetXMLWorksheet"
         //  static let sClsVers      = "v1.0101"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2026. All rights reserved."
+        //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2027. All rights reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }
@@ -154,7 +154,7 @@ struct SpreadsheetXMLRow:Identifiable
         //  static let sClsId        = "SpreadsheetXMLRow"
         //  static let sClsVers      = "v1.0101"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2026. All rights reserved."
+        //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2027. All rights reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }
@@ -177,7 +177,7 @@ struct SpreadsheetXMLCell:Identifiable
         //  static let sClsId        = "SpreadsheetXMLCell"
         //  static let sClsVers      = "v1.0201"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2026. All rights reserved."
+        //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2027. All rights reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }

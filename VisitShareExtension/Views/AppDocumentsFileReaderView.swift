@@ -3,7 +3,7 @@
 //  <<< App 'dependent' >>>
 //
 //  Created by Claude/Daryl Cox on 02/10/2026.
-//  Copyright © JustMacApps 2023-2026. All rights reserved.
+//  Copyright © JustMacApps 2023-2027. All rights reserved.
 //
 
 import JmEntityInfo
@@ -164,7 +164,7 @@ struct AppDocumentsFileReaderView:View
         //  static let sClsId        = "AppDocumentsFileReaderView"
         //  static let sClsVers      = "v1.1801"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2026. All Rights Reserved."
+        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2027. All Rights Reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }
@@ -1134,7 +1134,7 @@ struct SubdirectoryView:View
         //  static let sClsId        = "SubdirectoryView"
         //  static let sClsVers      = "v1.0701"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2026. All Rights Reserved."
+        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2027. All Rights Reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }
@@ -1697,7 +1697,7 @@ struct FileItemRow:View
         //  static let sClsId        = "FileItemRow"
         //  static let sClsVers      = "v1.1101"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2026. All Rights Reserved."
+        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2027. All Rights Reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }
@@ -1972,7 +1972,7 @@ struct AppDocumentsFileItemDetails:View
         //  static let sClsId        = "AppDocumentsFileItemDetails"
         //  static let sClsVers      = "v1.1201"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2026. All Rights Reserved."
+        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2027. All Rights Reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }
@@ -2480,7 +2480,7 @@ struct FileReaderDetailRow:View
         //  static let sClsId        = "FileReaderDetailRow"
         //  static let sClsVers      = "v1.1003"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2026. All Rights Reserved."
+        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2027. All Rights Reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }
@@ -2570,7 +2570,7 @@ struct AppBasicFileView:View
         //  static let sClsId        = "AppBasicFileView"
         //  static let sClsVers      = "v1.0901"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2026. All Rights Reserved."
+        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2027. All Rights Reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }

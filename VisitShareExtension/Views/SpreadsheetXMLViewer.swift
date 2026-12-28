@@ -3,7 +3,7 @@
 //  SpreadsheetXMLViewer
 //
 //  Created by Claude/Daryl Cox on 11/19/2025.
-//  Copyright © JustMacApps 2023-2026. All rights reserved.
+//  Copyright © JustMacApps 2023-2027. All rights reserved.
 //
 
 import JmEntityInfo
@@ -20,7 +20,7 @@ struct SpreadsheetXMLViewer:View
         //  static let sClsId        = "SpreadsheetXMLViewer"
         //  static let sClsVers      = "v1.0807"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2026. All rights reserved."
+        //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2027. All rights reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }

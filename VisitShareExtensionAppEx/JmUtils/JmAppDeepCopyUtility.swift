@@ -4,7 +4,7 @@
 //
 //  Modified by Daryl Cox on 03/16/2026 - v1.0401.
 //  Created  by Daryl Cox on 09/09/2025 - v1.0101.
-//  Copyright © JustMacApps 2023-2026. All rights reserved.
+//  Copyright © JustMacApps 2023-2027. All rights reserved.
 //
 //  Refactor Notes (v1.0401):
 //  - Added autoreleasepool {} wrapping to the three ObjC autorelease pressure points:

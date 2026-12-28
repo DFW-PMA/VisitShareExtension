@@ -22,7 +22,7 @@ class AppXmlToJsonConverter
         //  static let sClsId        = "AppXmlToJsonConverter"
         //  static let sClsVers      = "v1.0201"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2026. All rights reserved."
+        //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2027. All rights reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }
@@ -205,7 +205,7 @@ private struct GenericXMLElement:Codable
         //  static let sClsId        = "GenericXMLElement"
         //  static let sClsVers      = "v1.0101"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2026. All rights reserved."
+        //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2027. All rights reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }
@@ -426,7 +426,7 @@ struct JsonDisplayItem:Identifiable, Hashable
         //  static let sClsId        = "JsonDisplayItem"
         //  static let sClsVers      = "v1.0201"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2026. All rights reserved."
+        //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2027. All rights reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }

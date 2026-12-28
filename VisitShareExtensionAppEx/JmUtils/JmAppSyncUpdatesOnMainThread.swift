@@ -3,7 +3,7 @@
 //  JmUtils_Library
 //
 //  Created by Claude/Daryl Cox on 11/19/2025.
-//  Copyright © JustMacApps 2023-2026. All rights reserved.
+//  Copyright © JustMacApps 2023-2027. All rights reserved.
 //
 
 //  ===================

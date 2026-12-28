@@ -37,7 +37,7 @@
 //  Updated by        Daryl Cox on 02/18/2026.
 //  Updated by        Daryl Cox on 02/11/2026.
 //  Created by        Daryl Cox on 06/19/2025.
-//  Copyright © JustMacApps 2023-2026. All rights reserved.
+//  Copyright © JustMacApps 2023-2027. All rights reserved.
 //
 
 import Foundation

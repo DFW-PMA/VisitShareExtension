@@ -3,7 +3,7 @@
 //  JustAMultipartRequest
 //
 //  Created by JustMacApps.net on 09/10/2024.
-//  Copyright © 2023-2026 JustMacApps. All rights reserved.
+//  Copyright © 2023-2027 JustMacApps. All rights reserved.
 //
 
 import Foundation

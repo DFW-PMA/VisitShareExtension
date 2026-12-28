@@ -21,7 +21,7 @@ struct VisitShareExtensionApp:App
         //  static let sClsId        = "VisitShareExtensionApp"
         //  static let sClsVers      = "v1.0704"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2026. All Rights Reserved."
+        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2027. All Rights Reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }

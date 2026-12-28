@@ -3,7 +3,7 @@
 //  VisitManagementApp (VMA)
 //
 //  Created by Claude/Daryl Cox on 02/10/2026.
-//  Copyright © JustMacApps 2023-2026. All rights reserved.
+//  Copyright © JustMacApps 2023-2027. All rights reserved.
 //
 //  NOTE: Simplified clone of AnyPack's ContentView for use in VMA
 //        Always initialized with a file URL - no import/loading modes
@@ -51,7 +51,7 @@ struct AppGeneralFileView:View
         //  static let sClsId        = "AppGeneralFileView"
         //  static let sClsVers      = "v1.0801"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2026. All Rights Reserved."
+        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2027. All Rights Reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }

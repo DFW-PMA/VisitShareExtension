@@ -3,7 +3,7 @@
 //  QRZoomPack
 //
 //  Created by Claude/Daryl Cox on 11/17/2025.
-//  Copyright © JustMacApps 2023-2026. All rights reserved.
+//  Copyright © JustMacApps 2023-2027. All rights reserved.
 //
 
 import JmEntityInfo
@@ -32,7 +32,7 @@ struct AppDocumentImportPickerView:UIViewControllerRepresentable
         //  static let sClsId        = "AppDocumentImportPickerView"
         //  static let sClsVers      = "v1.0601"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2026. All rights reserved."
+        //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2027. All rights reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }
@@ -148,7 +148,7 @@ struct AppDocumentImportPickerView:UIViewControllerRepresentable
             //  static let sClsId        = "AppDocumentImportPickerView:Coordinator"
             //  static let sClsVers      = "v1.0501"
             //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-            //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2026. All rights reserved."
+            //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2027. All rights reserved."
             //  static let bClsTrace     = true
             //  static let bClsFileLog   = true
         //  }
@@ -236,7 +236,7 @@ struct AppDocumentImportPickerMac
         //  static let sClsId        = "AppDocumentImportPickerMac"
         //  static let sClsVers      = "v1.0101"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2026. All rights reserved."
+        //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2027. All rights reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }

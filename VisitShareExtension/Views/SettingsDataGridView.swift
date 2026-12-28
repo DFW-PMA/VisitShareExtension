@@ -56,7 +56,7 @@ struct SettingsDataGridView:View
         //  static let sClsId        = "SettingsDataGridView"
         //  static let sClsVers      = "v1.0901"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2026. All rights reserved."
+        //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2027. All rights reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }

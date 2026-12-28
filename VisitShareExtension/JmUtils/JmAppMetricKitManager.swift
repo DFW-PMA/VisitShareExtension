@@ -3,7 +3,7 @@
 //  JmUtils_Library
 //
 //  Created by Daryl Cox on 10/02/2024.
-//  Copyright © JustMacApps 2023-2026. All rights reserved.
+//  Copyright © JustMacApps 2023-2027. All rights reserved.
 //
 
 import JmEntityInfo
@@ -22,7 +22,7 @@ public class JmAppMetricKitManager: NSObject, MXMetricManagerSubscriber
         //  static let sClsId        = "JmAppMetricKitManager"
         //  static let sClsVers      = "v1.0701"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2026. All Rights Reserved."
+        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2027. All Rights Reserved."
         //  static let bClsTrace     = false
         //  static let bClsFileLog   = false
 //

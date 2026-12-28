@@ -3,7 +3,7 @@
 //  DevToolsPack
 //
 //  Created by JustMacApps.net on 05/09/2024.
-//  Copyright © JustMacApps 2023-2026. All rights reserved.
+//  Copyright © JustMacApps 2023-2027. All rights reserved.
 //
 
 import Foundation

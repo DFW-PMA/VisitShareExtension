@@ -3,7 +3,7 @@
 //  <<< App 'dependent' >>>
 //
 //  Created by Daryl Cox on 05/01/2025.
-//  Copyright © JustMacApps 2023-2026. All rights reserved.
+//  Copyright © JustMacApps 2023-2027. All rights reserved.
 //
 
 import JmEntityInfo
@@ -22,7 +22,7 @@ class ProgressOverlayTrigger:ObservableObject
         //  static let sClsId        = "ProgressOverlayTrigger"
         //  static let sClsVers      = "v1.0501"
         //  static let sClsDisp      = sClsId+"(.swift).("+sClsVers+"):"
-        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2026. All Rights Reserved."
+        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2027. All Rights Reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }
@@ -73,7 +73,7 @@ struct ProgressOverlayModifier:ViewModifier
         //  static let sClsId        = "ProgressOverlay"
         //  static let sClsVers      = "v1.0301"
         //  static let sClsDisp      = sClsId+"(.swift).("+sClsVers+"):"
-        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2026. All Rights Reserved."
+        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2027. All Rights Reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }

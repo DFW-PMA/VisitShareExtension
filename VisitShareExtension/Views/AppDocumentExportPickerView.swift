@@ -3,7 +3,7 @@
 //  VisitManagementApp
 //
 //  Created by Claude/Daryl Cox on 11/17/2025.
-//  Copyright © JustMacApps 2023-2026. All rights reserved.
+//  Copyright © JustMacApps 2023-2027. All rights reserved.
 //
 
 import JmEntityInfo
@@ -32,7 +32,7 @@ struct AppDocumentExportPickerView:UIViewControllerRepresentable
         //  static let sClsId        = "AppDocumentExportPickerView"
         //  static let sClsVers      = "v1.0402"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2026. All rights reserved."
+        //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2027. All rights reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }
@@ -110,7 +110,7 @@ struct AppDocumentExportPickerView:UIViewControllerRepresentable
             //  static let sClsId        = "AppDocumentExportPickerView:Coordinator"
             //  static let sClsVers      = "v1.0207"
             //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-            //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2026. All rights reserved."
+            //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2027. All rights reserved."
             //  static let bClsTrace     = true
             //  static let bClsFileLog   = true
         //  }
@@ -186,7 +186,7 @@ struct AppDocumentExportPickerMac
         //  static let sClsId        = "AppDocumentExportPickerMac"
         //  static let sClsVers      = "v1.0101"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2026. All rights reserved."
+        //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2027. All rights reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }

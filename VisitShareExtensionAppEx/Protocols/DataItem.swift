@@ -4,7 +4,7 @@
 //
 //  Modified by Daryl Cox on 03/16/2026 - v1.0201.
 //  Created  by Daryl Cox on 06/26/2025 - v1.0101.
-//  Copyright © JustMacApps 2023-2026. All rights reserved.
+//  Copyright © JustMacApps 2023-2027. All rights reserved.
 //
 
 import Foundation

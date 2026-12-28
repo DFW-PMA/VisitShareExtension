@@ -3,7 +3,7 @@
 //  JmUtils_Library
 //
 //  Created by Daryl Cox on 09/09/2025.
-//  Copyright © JustMacApps 2023-2026. All rights reserved.
+//  Copyright © JustMacApps 2023-2027. All rights reserved.
 //
 
 //  > Run by calling: JmAppDeepCopyExamples.runExamples()
@@ -22,7 +22,7 @@ class JmAppDeepCopyExamples
         //  static let sClsId        = "JmAppDeepCopyExamples"
         //  static let sClsVers      = "v1.0301"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2026. All Rights Reserved."
+        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2027. All Rights Reserved."
         //  static let bClsTrace     = false
         //  static let bClsFileLog   = false
     //  }

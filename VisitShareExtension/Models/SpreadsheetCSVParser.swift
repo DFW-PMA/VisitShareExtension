@@ -3,7 +3,7 @@
 //  DataGridViewer
 //
 //  Created by Claude/Daryl Cox on 12/09/2025.
-//  Copyright © JustMacApps 2023-2026. All rights reserved.
+//  Copyright © JustMacApps 2023-2027. All rights reserved.
 //
 
 import JmEntityInfo
@@ -21,7 +21,7 @@ class SpreadsheetCSVParser
         //  static let sClsId        = "SpreadsheetCSVParser"
         //  static let sClsVers      = "v1.0301"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2026. All rights reserved."
+        //  static let sClsCopyRight = "Copyright © JustMacApps 2023-2027. All rights reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }

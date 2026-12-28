@@ -459,14 +459,14 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = VisitShareExtension/VisitShareExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 44.01.26357;
+				CURRENT_PROJECT_VERSION = 45.01.26362;
 				DEVELOPMENT_TEAM = 6CVN7U97NK;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = VisitShareExtension/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = VisitShareExtension;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © DFWPMA 2024-2026. All rights reserved.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © DFWPMA 2024-2027. All rights reserved.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -495,14 +495,14 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = VisitShareExtension/VisitShareExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 44.01.26357;
+				CURRENT_PROJECT_VERSION = 45.01.26362;
 				DEVELOPMENT_TEAM = 6CVN7U97NK;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = VisitShareExtension/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = VisitShareExtension;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © DFWPMA 2024-2026. All rights reserved.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © DFWPMA 2024-2027. All rights reserved.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -529,12 +529,12 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = VisitShareExtensionAppEx/VisitShareExtensionAppEx.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 44.01.26357;
+				CURRENT_PROJECT_VERSION = 45.01.26362;
 				DEVELOPMENT_TEAM = 6CVN7U97NK;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = VisitShareExtensionAppEx/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = VisitShareExtensionAppEx;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © DFWPMA 2024-2026. All rights reserved.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © DFWPMA 2024-2027. All rights reserved.";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -561,12 +561,12 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = VisitShareExtensionAppEx/VisitShareExtensionAppEx.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 44.01.26357;
+				CURRENT_PROJECT_VERSION = 45.01.26362;
 				DEVELOPMENT_TEAM = 6CVN7U97NK;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = VisitShareExtensionAppEx/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = VisitShareExtensionAppEx;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © DFWPMA 2024-2026. All rights reserved.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © DFWPMA 2024-2027. All rights reserved.";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

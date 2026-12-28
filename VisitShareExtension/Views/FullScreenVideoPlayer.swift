@@ -3,7 +3,7 @@
 //  CineViewApp2
 //
 //  Created by Daryl Cox on 11/12/2025.
-//  Copyright © JustMacApps 2023-2026. All rights reserved.
+//  Copyright © JustMacApps 2023-2027. All rights reserved.
 //
 
 import JmEntityInfo
@@ -25,7 +25,7 @@ struct FullScreenVideoPlayer:View
         //  static let sClsId        = "FullScreenVideoPlayer"
         //  static let sClsVers      = "v1.0601"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2026. All Rights Reserved."
+        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2027. All Rights Reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }
@@ -276,7 +276,7 @@ class PlayerManager:ObservableObject
         //  static let sClsId        = "PlayerManager"
         //  static let sClsVers      = "v1.0601"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2026. All Rights Reserved."
+        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2027. All Rights Reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }

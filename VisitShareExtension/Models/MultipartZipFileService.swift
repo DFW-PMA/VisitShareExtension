@@ -3,7 +3,7 @@
 //  JustAMultipartRequestTest1
 //
 //  Created by JustMacApps.net on 11/06/2024.
-//  Copyright © 2023-2026 JustMacApps. All rights reserved.
+//  Copyright © 2023-2027 JustMacApps. All rights reserved.
 //
 
 import JmEntityInfo
@@ -116,7 +116,7 @@ class MultipartZipFileService:NSObject
         //  static let sClsId          = "MultipartZipFileService"
         //  static let sClsVers        = "v1.0401"
         //  static let sClsDisp        = sClsId+"(.swift).("+sClsVers+"):"
-        //  static let sClsCopyRight   = "Copyright (C) JustMacApps 2023-2026. All Rights Reserved."
+        //  static let sClsCopyRight   = "Copyright (C) JustMacApps 2023-2027. All Rights Reserved."
         //  static let bClsTrace       = true
         //  static let bClsFileLog     = true
     //  }

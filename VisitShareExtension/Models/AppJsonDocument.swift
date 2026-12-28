@@ -3,7 +3,7 @@
 //  JmUtils_Library
 //
 //  Created by Daryl Cox on 08/05/2025.
-//  Copyright © JustMacApps 2023-2026. All rights reserved.
+//  Copyright © JustMacApps 2023-2027. All rights reserved.
 //
 
 import JmEntityInfo
@@ -23,7 +23,7 @@ struct AppJsonDocument:FileDocument
         //  static let sClsId        = "AppJsonDocument"
         //  static let sClsVers      = "v1.0401"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2026. All Rights Reserved."
+        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2027. All Rights Reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }

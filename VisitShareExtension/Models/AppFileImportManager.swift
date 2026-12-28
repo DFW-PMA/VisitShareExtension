@@ -3,7 +3,7 @@
 //  DataGridViewer
 //
 //  Created by Claude/Daryl Cox on 11/20/2025.
-//  Copyright © JustMacApps 2023-2026. All rights reserved.
+//  Copyright © JustMacApps 2023-2027. All rights reserved.
 //
 
 import JmEntityInfo

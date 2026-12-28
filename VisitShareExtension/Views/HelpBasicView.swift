@@ -3,7 +3,7 @@
 //  NomadPack
 //
 //  Created by JustMacApps.net on 05/07/2024.
-//  Copyright © JustMacApps 2023-2026. All rights reserved.
+//  Copyright © JustMacApps 2023-2027. All rights reserved.
 //
 
 import JmEntityInfo
@@ -20,7 +20,7 @@ struct HelpBasicView:View
         //  static let sClsId          = "HelpBasicView"
         //  static let sClsVers        = "v1.1210"
         //  static let sClsDisp        = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight   = "Copyright (C) JustMacApps 2023-2026. All Rights Reserved."
+        //  static let sClsCopyRight   = "Copyright (C) JustMacApps 2023-2027. All Rights Reserved."
         //  static let bClsTrace       = true
         //  static let bClsFileLog     = true
     //  }

@@ -3,7 +3,7 @@
 //  <<< App 'dependent' >>>
 //
 //  Created by Daryl Cox on 06/19/2025.
-//  Copyright © JustMacApps 2023-2026. All rights reserved.
+//  Copyright © JustMacApps 2023-2027. All rights reserved.
 //
 
 import Foundation
@@ -26,7 +26,7 @@ final class AppGlobalInfoConfig:NSObject
     static let sGlobalInfoAppId:String                                   = "VisitShareExtension"
     static let sGlobalInfoAppVers:String                                 = "v1.7301"
     static let sGlobalInfoAppDisp:String                                 = sGlobalInfoAppId+".("+sGlobalInfoAppVers+"): "
-    static let sGlobalInfoAppCopyRight:String                            = "Copyright (C) JustMacApps 2023-2026. All Rights Reserved."
+    static let sGlobalInfoAppCopyRight:String                            = "Copyright (C) JustMacApps 2023-2027. All Rights Reserved."
     static let sGlobalInfoAppLogFilespecMaxSize:Int64                    = 10000000
     static let bGlobalInfoAppAutoSendCrashLog:Bool                       = true
     static let bGlobalInfoAppAutoSendCrashLogTesting:Bool                = true

@@ -3,7 +3,7 @@
 //  JustAMultipartRequestTest1
 //
 //  Created by JustMacApps.net on 09/10/2024.
-//  Copyright © 2023-2026 JustMacApps. All rights reserved.
+//  Copyright © 2023-2027 JustMacApps. All rights reserved.
 //
 
 import JmEntityInfo
@@ -22,7 +22,7 @@ final class MultipartRequestDriver: Sendable
         //  static let sClsId          = "MultipartRequestDriver"
         //  static let sClsVers        = "v1.1101"
         //  static let sClsDisp        = sClsId+"(.swift).("+sClsVers+"):"
-        //  static let sClsCopyRight   = "Copyright (C) JustMacApps 2023-2026. All Rights Reserved."
+        //  static let sClsCopyRight   = "Copyright (C) JustMacApps 2023-2027. All Rights Reserved."
         //  static let bClsTrace       = true
         //  static let bClsFileLog     = true
 //

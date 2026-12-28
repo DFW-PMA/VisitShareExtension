@@ -9,7 +9,7 @@
 //                                         <<CHICKEN-TRACKS>> notes at declaration).
 //  Modified by Daryl Cox on 04/04/2026.
 //  Modified by Daryl Cox on 02/23/2026.
-//  Copyright © JustMacApps 2023-2026. All rights reserved.
+//  Copyright © JustMacApps 2023-2027. All rights reserved.
 //
 
 import Foundation

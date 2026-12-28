@@ -3,7 +3,7 @@
 //  JustAMultipartRequest
 //
 //  Created by JustMacApps.net on 09/10/2024.
-//  Copyright © 2023-2026 JustMacApps. All rights reserved.
+//  Copyright © 2023-2027 JustMacApps. All rights reserved.
 //
 
 import JmEntityInfo
@@ -18,7 +18,7 @@ public struct MultipartRequest
         //  static let sClsId          = "MultipartRequest"
         //  static let sClsVers        = "v1.0201"
         //  static let sClsDisp        = sClsId+"(.swift).("+sClsVers+"):"
-        //  static let sClsCopyRight   = "Copyright (C) JustMacApps 2023-2026. All Rights Reserved."
+        //  static let sClsCopyRight   = "Copyright (C) JustMacApps 2023-2027. All Rights Reserved."
         //  static let bClsTrace       = true
         //  static let bClsFileLog     = true
     //  }

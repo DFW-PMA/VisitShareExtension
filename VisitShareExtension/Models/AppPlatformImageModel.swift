@@ -3,7 +3,7 @@
 //  CinemaPack
 //
 //  Created by Daryl Cox on 03/03/2026.
-//  Copyright (C) JustMacApps 2023-2026. All rights reserved.
+//  Copyright (C) JustMacApps 2023-2027. All rights reserved.
 //
 
 import Foundation

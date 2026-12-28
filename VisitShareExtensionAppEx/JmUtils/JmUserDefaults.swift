@@ -3,7 +3,7 @@
 //  JmUtils_Library
 //
 //  Created by JustMacApps.net on 06/11/2024.
-//  Copyright © JustMacApps 2023-2026. All rights reserved.
+//  Copyright © JustMacApps 2023-2027. All rights reserved.
 //
 
 import JmEntityInfo
@@ -27,7 +27,7 @@ class JmUserDefaults: NSObject
         //  static let sClsId        = "JmUserDefaults"
         //  static let sClsVers      = "v1.1101"
         //  static let sClsDisp      = sClsId+".("+sClsVers+"): "
-        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2026. All Rights Reserved."
+        //  static let sClsCopyRight = "Copyright (C) JustMacApps 2023-2027. All Rights Reserved."
         //  static let bClsTrace     = true
         //  static let bClsFileLog   = true
     //  }
